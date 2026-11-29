@@ -61,10 +61,18 @@ namespace DynamicMaps.UI.Components
 
         private void Update()
         {
-            var inventoryScreen = Singleton<CommonUI>.Instance.InventoryScreen;
+            var commonUI = Singleton<CommonUI>.Instance;
+            var inventoryScreen = commonUI.InventoryScreen;
             var inventoryOpen = inventoryScreen != null && inventoryScreen.gameObject.activeInHierarchy;
+            var hasRaidDetails = GameUtils.HasActiveRaidDetails();
+            var menuScreen = commonUI.MenuScreen;
+            var menuOpen = hasRaidDetails && menuScreen != null && menuScreen.gameObject.activeInHierarchy;
             
-            if (_editingPosition && (MapScreen == null || MapScreen.IsShowingMapScreen || inventoryOpen || !GameUtils.HasActiveRaidDetails() || !ShouldShowMiniMap))
+            if (_editingPosition && menuOpen && MapScreen != null)
+            {
+                SaveMiniMapPositionEdit();
+            }
+            else if (_editingPosition && (MapScreen == null || MapScreen.IsShowingMapScreen || inventoryOpen || !hasRaidDetails || !ShouldShowMiniMap))
             {
                 CancelMiniMapPositionEdit();
             }
@@ -74,13 +82,13 @@ namespace DynamicMaps.UI.Components
                 return;
             }
 
-            if (inventoryOpen)
+            if (inventoryOpen || menuOpen)
             {
                 MapScreen.RequestMode(MapDisplayMode.Hidden, false);
                 return;
             }
 
-            if (!GameUtils.HasActiveRaidDetails())
+            if (!hasRaidDetails)
             {
                 MapScreen.RequestMode(MapDisplayMode.Hidden, false);
                 return;

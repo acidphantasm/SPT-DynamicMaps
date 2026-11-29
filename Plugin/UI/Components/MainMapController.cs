@@ -20,6 +20,7 @@ namespace DynamicMaps.UI.Components
         
         private bool _hasRetainedPosition;
         private float _levelTimer;
+        private bool _peekLevelChanged;
         
         private bool _zoomDirty = true;
         private bool _zoomInputActive;
@@ -80,6 +81,7 @@ namespace DynamicMaps.UI.Components
             _scrollTarget = 0f;
             _centering = false;
             _levelTimer = 0f;
+            _peekLevelChanged = false;
             
             if (!inRaid)
             {
@@ -164,7 +166,7 @@ namespace DynamicMaps.UI.Components
             
             if (!allowInput)
             {
-                UpdatePlayerLevel(view, player, deltaTime);
+                UpdatePlayerLevel(view, player, deltaTime, peek);
                 return;
             }
 
@@ -173,11 +175,19 @@ namespace DynamicMaps.UI.Components
             if (Settings.ChangeMapLevelUpHotkey.Value.BetterIsDown())
             {
                 levelDelta++;
+                if (peek)
+                {
+                    _peekLevelChanged = true;
+                }
             }
             
             if (Settings.ChangeMapLevelDownHotkey.Value.BetterIsDown())
             {
                 levelDelta--;
+                if (peek)
+                {
+                    _peekLevelChanged = true;
+                }
             }
             
             var wheel = !peek && !dropdownOpen ? Input.GetAxis("Mouse ScrollWheel") : 0f;
@@ -303,7 +313,7 @@ namespace DynamicMaps.UI.Components
                 CommitZoom();
                 _zoomInputActive = false;
             }
-            UpdatePlayerLevel(view, player, deltaTime);
+            UpdatePlayerLevel(view, player, deltaTime, peek);
         }
 
         internal void SelectPlayerLevel(MapView view, Player player)
@@ -314,9 +324,9 @@ namespace DynamicMaps.UI.Components
             }
         }
 
-        private void UpdatePlayerLevel(MapView view, Player player, float deltaTime)
+        private void UpdatePlayerLevel(MapView view, Player player, float deltaTime, bool peek)
         {
-            if (!_autoLevel || !GameUtils.IsInRaid())
+            if (!_autoLevel || !GameUtils.IsInRaid() || peek && _peekLevelChanged)
             {
                 return;
             }

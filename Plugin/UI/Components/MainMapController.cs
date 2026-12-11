@@ -21,6 +21,7 @@ namespace DynamicMaps.UI.Components
         private bool _hasRetainedPosition;
         private float _levelTimer;
         private bool _peekLevelChanged;
+        private int? _playerLevel;
         
         private bool _zoomDirty = true;
         private bool _zoomInputActive;
@@ -68,6 +69,7 @@ namespace DynamicMaps.UI.Components
             _viewport.Invalidate(definition);
             _hasRetainedPosition = false;
             _levelTimer = 0f;
+            _playerLevel = null;
             _centering = false;
             _scrollTarget = 0f;
             _zoomInputActive = false;
@@ -82,6 +84,7 @@ namespace DynamicMaps.UI.Components
             _centering = false;
             _levelTimer = 0f;
             _peekLevelChanged = false;
+            _playerLevel = null;
             
             if (!inRaid)
             {
@@ -334,8 +337,23 @@ namespace DynamicMaps.UI.Components
             _levelTimer -= deltaTime;
             if (_levelTimer <= 0f)
             {
-                SelectPlayerLevel(view, player);
+                FollowPlayerLevel(view, player);
                 _levelTimer = 0.033f;
+            }
+        }
+
+        private void FollowPlayerLevel(MapView view, Player player)
+        {
+            if (!FreecamSupport.TryGetViewpoint(player, out var viewpoint))
+            {
+                return;
+            }
+
+            var level = view.GetLevelAtPosition(MathUtils.ConvertToMapPosition(viewpoint.LayerPosition), _playerLevel ?? _viewport.State.Level);
+            if (level != _playerLevel)
+            {
+                _playerLevel = level;
+                _viewport.State.Level = level;
             }
         }
 

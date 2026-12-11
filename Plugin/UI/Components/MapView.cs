@@ -408,7 +408,8 @@ namespace DynamicMaps.UI.Components
         Hidden,
         Main,
         Peek,
-        Mini
+        Mini,
+        External
     }
 
 }

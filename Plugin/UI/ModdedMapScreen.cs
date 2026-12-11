@@ -55,6 +55,7 @@ namespace DynamicMaps.UI
         private MapPeekComponent _peekComponent;
         private GameObject _raidCanvas;
         private RectTransform _mainParent;
+        private RectTransform _externalHost;
         private MapDisplayMode _mode;
         
         private bool _isShown;
@@ -91,6 +92,14 @@ namespace DynamicMaps.UI
         internal MapDisplayMode DisplayMode
         {
             get => _mode;
+        }
+        internal bool HasExternalDisplay
+        {
+            get => _externalHost != null;
+        }
+        public bool IsExternalDisplayVisible
+        {
+            get => _mode == MapDisplayMode.External && _isShown && gameObject.activeInHierarchy;
         }
         public bool IsShowingMapScreen { get; private set; }
         public static DmServerConfig ServerConfig;
@@ -233,13 +242,19 @@ namespace DynamicMaps.UI
             {
                 return;
             }
+            if (_mode == MapDisplayMode.External && _externalHost == null)
+            {
+                RequestMode(_peekComponent != null && _peekComponent.ShouldShowMiniMap ? MapDisplayMode.Mini : MapDisplayMode.Hidden, false);
+                return;
+            }
             if (GameUtils.IsInRaid() && (!EnsureInRaidMapAvailable() || !GameUtils.ShouldShowMapInRaid()))
             {
                 RequestMode(MapDisplayMode.Hidden, false);
                 return;
             }
             var layout = GetLayout(_mode);
-            if (layout.Size != _targetLayout.Size || layout.Position != _targetLayout.Position)
+            if (layout.Size != _targetLayout.Size || layout.Position != _targetLayout.Position
+                || _mode == MapDisplayMode.External && transform.parent != _externalHost)
             {
                 RequestMode(_mode, false, true);
             }
@@ -294,7 +309,44 @@ namespace DynamicMaps.UI
         {
             IsShowingMapScreen = false;
             var restoreMiniMap = _peekComponent != null && _peekComponent.WasMiniMapActive && _peekComponent.ShouldShowMiniMap;
-            RequestMode(restoreMiniMap ? MapDisplayMode.Mini : MapDisplayMode.Hidden, true);
+            RequestMode(HasExternalDisplay ? MapDisplayMode.External : restoreMiniMap ? MapDisplayMode.Mini : MapDisplayMode.Hidden, true);
+        }
+
+        public bool TryRegisterExternalDisplay(RectTransform host)
+        {
+            if (host == null || host.IsChildOf(transform) || host.rect.width <= 0f || host.rect.height <= 0f
+                || _peekComponent == null || !GameUtils.HasActiveRaidDetails()
+                || !EnsureInRaidMapAvailable() || !GameUtils.ShouldShowMapInRaid())
+            {
+                return false;
+            }
+
+            var hostChanged = _externalHost != host;
+            _externalHost = host;
+            _peekComponent.CancelMiniMapPositionEdit();
+
+            if (_mode == MapDisplayMode.External && hostChanged)
+            {
+                RequestMode(MapDisplayMode.External, false, true);
+            }
+
+            return true;
+        }
+
+        public void UnregisterExternalDisplay(RectTransform host)
+        {
+            if (_externalHost != host)
+            {
+                return;
+            }
+
+            _externalHost = null;
+
+            if (_mode == MapDisplayMode.External)
+            {
+                RequestMode(_peekComponent != null && _peekComponent.ShouldShowMiniMap
+                    ? MapDisplayMode.Mini : MapDisplayMode.Hidden, false);
+            }
         }
 
         internal bool EnsureInRaidMapAvailable()
@@ -341,7 +393,7 @@ namespace DynamicMaps.UI
                 _mainParent = ParentTransform;
             }
             
-            var targetParent = mode == MapDisplayMode.Main ? _mainParent : _peekComponent?.RectTransform;
+            var targetParent = mode == MapDisplayMode.Main ? _mainParent : mode == MapDisplayMode.External ? _externalHost : _peekComponent?.RectTransform;
             if (targetParent == null)
             {
                 return;
@@ -362,7 +414,7 @@ namespace DynamicMaps.UI
                 
                 if (previousMode != mode)
                 {
-                    if (previousMode == MapDisplayMode.Mini)
+                    if (previousMode == MapDisplayMode.Mini || previousMode == MapDisplayMode.External)
                     {
                         _miniController.Close();
                     }
@@ -406,7 +458,7 @@ namespace DynamicMaps.UI
                 RectTransform.pivot = RectTransform.anchorMin;
                 RectTransform.sizeDelta = mode == MapDisplayMode.Main
                     ? Singleton<CommonUI>.Instance.InventoryScreen.GetRectTransform().rect.size
-                    : GetRaidCanvasSize();
+                    : mode == MapDisplayMode.External ? targetParent.rect.size : GetRaidCanvasSize();
                 RectTransform.anchoredPosition = Vector2.zero;
                 RectTransform.localScale = Vector3.one;
                 _scrollRect.GetRectTransform().anchorMin = Vector2.zero;
@@ -426,7 +478,7 @@ namespace DynamicMaps.UI
                 _targetLayout = GetLayout(mode);
                 var definition = _mapView.CurrentMapDef;
                 var player = GameUtils.GetMainPlayer();
-                if (mode == MapDisplayMode.Mini)
+                if (mode == MapDisplayMode.Mini || mode == MapDisplayMode.External)
                 {
                     _miniController.Open(definition, _targetLayout.Size);
                 }
@@ -457,7 +509,8 @@ namespace DynamicMaps.UI
                     mode == MapDisplayMode.Main && !GameUtils.IsInRaid() && _mapSelectDropdown.GetMapDefs().Count() > 1);
                 _transitionProgress = 1f;
                 
-                if (wasVisible && !_mapChanged && animate && _transitionAnimations)
+                if (wasVisible && !_mapChanged && animate && _transitionAnimations
+                    && previousMode != MapDisplayMode.External && mode != MapDisplayMode.External)
                 {
                     var lower = RectTransform.InverseTransformPoint(_maskCorners[0]);
                     var upper = RectTransform.InverseTransformPoint(_maskCorners[2]);
@@ -500,6 +553,7 @@ namespace DynamicMaps.UI
                     _mainController.Close();
                     break;
                 case MapDisplayMode.Mini:
+                case MapDisplayMode.External:
                     _miniController.Close();
                     break;
             }
@@ -526,7 +580,8 @@ namespace DynamicMaps.UI
             switch (_mode)
             {
                 case MapDisplayMode.Mini:
-                    _miniController.UpdateMap(_mapView, player, Time.deltaTime, allowInput);
+                case MapDisplayMode.External:
+                    _miniController.UpdateMap(_mapView, player, Time.deltaTime, allowInput && _mode == MapDisplayMode.Mini);
                     break;
                 case MapDisplayMode.Main:
                 case MapDisplayMode.Peek:
@@ -537,7 +592,8 @@ namespace DynamicMaps.UI
 
         private MapViewportState DestinationViewportState()
         {
-            return _mode == MapDisplayMode.Mini ? _miniController.State : _mainController.State;
+            return _mode == MapDisplayMode.Mini || _mode == MapDisplayMode.External
+                ? _miniController.State : _mainController.State;
         }
 
         private void ApplyDisplayedViewportState(MapViewportState state)
@@ -585,7 +641,7 @@ namespace DynamicMaps.UI
         {
             var size = mode == MapDisplayMode.Main
                 ? Singleton<CommonUI>.Instance.InventoryScreen.GetRectTransform().rect.size
-                : GetRaidCanvasSize();
+                : mode == MapDisplayMode.External ? _externalHost.rect.size : GetRaidCanvasSize();
             
             if (mode == MapDisplayMode.Main)
             {
@@ -596,7 +652,7 @@ namespace DynamicMaps.UI
                 };
             }
             
-            if (mode == MapDisplayMode.Peek)
+            if (mode == MapDisplayMode.Peek || mode == MapDisplayMode.External)
             {
                 return new MapLayout
                 {
@@ -806,6 +862,7 @@ namespace DynamicMaps.UI
             _peekComponent?.CancelMiniMapPositionEdit();
             FreecamSupport.Clear();
             HideDisplay();
+            _externalHost = null;
             
             foreach (var provider in _dynamicMarkerProviders.Values)
             {

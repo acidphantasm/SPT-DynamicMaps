@@ -42,6 +42,10 @@ namespace DynamicMaps.UI.Components
         {
             get => Settings.MiniMapEnabled.Value && !_isMiniMapHidden;
         }
+        private MapDisplayMode NormalDisplayMode
+        {
+            get => MapScreen.HasExternalDisplay ? MapDisplayMode.External : ShouldShowMiniMap ? MapDisplayMode.Mini : MapDisplayMode.Hidden;
+        }
 
         internal static MapPeekComponent Create(GameObject parent)
         {
@@ -192,7 +196,7 @@ namespace DynamicMaps.UI.Components
             }
             if (!IsPeeking)
             {
-                MapScreen.RequestMode(ShouldShowMiniMap ? MapDisplayMode.Mini : MapDisplayMode.Hidden, true);
+                MapScreen.RequestMode(NormalDisplayMode, true);
             }
         }
 
@@ -289,7 +293,7 @@ namespace DynamicMaps.UI.Components
         {
             if (IsPeeking)
             {
-                MapScreen.RequestMode(ShouldShowMiniMap ? MapDisplayMode.Mini : MapDisplayMode.Hidden, true);
+                MapScreen.RequestMode(NormalDisplayMode, true);
             }
         }
     }

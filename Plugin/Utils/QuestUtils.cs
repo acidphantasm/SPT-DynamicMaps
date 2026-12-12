@@ -234,7 +234,7 @@ namespace DynamicMaps.Utils
         {
             foreach (var questItemId in questItemIds)
             {
-                var questItems = _questItems?.Where(i => i.TemplateId == questItemId);
+                var questItems = _questItems?.Where(i => i != null && i.TemplateId == questItemId);
                 foreach (var item in questItems)
                 {
                     yield return MathUtils.ConvertToMapPosition(item.transform.position);

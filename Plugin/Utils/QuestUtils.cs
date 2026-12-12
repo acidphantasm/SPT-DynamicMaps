@@ -1,7 +1,5 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using Comfort.Common;
 using DynamicMaps.Data;
 using EFT;
@@ -12,6 +10,8 @@ using UnityEngine;
 
 namespace DynamicMaps.Utils
 {
+    using Object=UnityEngine.Object;
+
     // NOTE: Most of this is adapted from work done for Prop's GTFO mod (https://github.com/dvize/GTFO)
     // this likely does not count as a "substantial portion" of the software
     // under MIT license (https://github.com/dvize/GTFO/blob/master/LICENSE.txt)
@@ -48,7 +48,7 @@ namespace DynamicMaps.Utils
 
             if (_triggersWithIds == null)
             {
-                _triggersWithIds = GameObject.FindObjectsOfType<TriggerWithId>().ToList();
+                _triggersWithIds = Object.FindObjectsOfType<TriggerWithId>().ToList();
             }
 
             if (_questItems == null)
@@ -102,7 +102,7 @@ namespace DynamicMaps.Utils
             var conditions = GetIncompleteQuestConditions(player, quest);
             foreach (var condition in conditions)
             {
-                var questName = quest.Template.NameLocaleKey.BsgLocalized();
+                var questName = quest.Template?.NameLocaleKey.BsgLocalized();
                 var conditionDescription = condition.id.BsgLocalized();
 
                 var positions = GetPositionsForCondition(condition, questName, conditionDescription);
@@ -127,7 +127,7 @@ namespace DynamicMaps.Utils
                         continue;
                     }
 
-                    markers.Add(CreateQuestMapMarkerDef(position, questName, conditionDescription));
+                    markers.Add(CreateQuestMapMarkerDef(position, questName));
                 }
             }
 
@@ -141,7 +141,7 @@ namespace DynamicMaps.Utils
             {
                 case ConditionZone zoneCondition:
                 {
-                    foreach (var position in GetPositionsForZoneId(zoneCondition.zoneId, questName, conditionDescription))
+                    foreach (var position in GetPositionsForZoneId(zoneCondition.zoneId))
                     {
                         yield return position;
                     }
@@ -149,7 +149,7 @@ namespace DynamicMaps.Utils
                 }
                 case ConditionLaunchFlare flareCondition:
                 {
-                    foreach (var position in GetPositionsForZoneId(flareCondition.zoneID, questName, conditionDescription))
+                    foreach (var position in GetPositionsForZoneId(flareCondition.zoneID))
                     {
                         yield return position;
                     }
@@ -157,7 +157,7 @@ namespace DynamicMaps.Utils
                 }
                 case ConditionVisitPlace place:
                 {
-                    foreach (var position in GetPositionsForZoneId(place.target, questName, conditionDescription))
+                    foreach (var position in GetPositionsForZoneId(place.target))
                     {
                         yield return position;
                     }
@@ -167,7 +167,7 @@ namespace DynamicMaps.Utils
                 {
                     foreach (var zoneId in zone.zoneIds)
                     {
-                        foreach (var position in GetPositionsForZoneId(zoneId, questName, conditionDescription))
+                        foreach (var position in GetPositionsForZoneId(zoneId))
                         {
                             yield return position;
                         }
@@ -176,7 +176,7 @@ namespace DynamicMaps.Utils
                 }
                 case ConditionFindItem findItemCondition:
                 {
-                    foreach (var position in GetPositionsForQuestItems(findItemCondition.target, questName, conditionDescription))
+                    foreach (var position in GetPositionsForQuestItems(findItemCondition.target))
                     {
                         yield return position;
                     }
@@ -219,23 +219,21 @@ namespace DynamicMaps.Utils
             }
         }
 
-        private static IEnumerable<Vector3> GetPositionsForZoneId(string zoneId, string questName,
-                                                                  string conditionDescription)
+        private static IEnumerable<Vector3> GetPositionsForZoneId(string zoneId)
         {
             var zones = _triggersWithIds?.GetZoneTriggers(zoneId);
-            foreach (var zone in zones)
+            foreach (var zone in zones ?? [])
             {
                 yield return MathUtils.ConvertToMapPosition(zone.transform.position);
             }
         }
 
-        private static IEnumerable<Vector3> GetPositionsForQuestItems(IEnumerable<string> questItemIds, string questName,
-                                                                      string conditionDescription)
+        private static IEnumerable<Vector3> GetPositionsForQuestItems(IEnumerable<string> questItemIds)
         {
             foreach (var questItemId in questItemIds)
             {
-                var questItems = _questItems?.Where(i => i.TemplateId == questItemId);
-                foreach (var item in questItems)
+                var questItems = _questItems?.Where(i => i != null && i.TemplateId == questItemId);
+                foreach (var item in questItems ?? [])
                 {
                     yield return MathUtils.ConvertToMapPosition(item.transform.position);
                 }
@@ -350,7 +348,7 @@ namespace DynamicMaps.Utils
             return triggerWithIds.Where(t => t.Id == zoneId);
         }
 
-        private static MapMarkerDef CreateQuestMapMarkerDef(Vector3 position, string questName, string conditionDescription)
+        private static MapMarkerDef CreateQuestMapMarkerDef(Vector3 position, string questName)
         {
             return new MapMarkerDef
             {

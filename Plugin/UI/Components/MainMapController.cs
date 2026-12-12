@@ -21,7 +21,7 @@ namespace DynamicMaps.UI.Components
         
         private bool _hasRetainedPosition;
         private float _levelTimer;
-        private bool _peekLevelChanged;
+        private bool _levelChangedByUser;
         
         private bool _zoomDirty = true;
         private bool _zoomInputActive;
@@ -87,7 +87,7 @@ namespace DynamicMaps.UI.Components
             _scrollTarget = 0f;
             _centering = false;
             _levelTimer = 0f;
-            _peekLevelChanged = false;
+            _levelChangedByUser = false;
             
             if (!inRaid)
             {
@@ -154,6 +154,7 @@ namespace DynamicMaps.UI.Components
         internal void ChangeLevel(int level)
         {
             _viewport.State.Level = level;
+            _levelChangedByUser = true;
         }
 
         internal void UpdateMap(MapView view, Player player, float deltaTime, bool peek, bool allowInput, bool dropdownOpen)
@@ -172,7 +173,7 @@ namespace DynamicMaps.UI.Components
             
             if (!allowInput)
             {
-                UpdatePlayerLevel(view, player, deltaTime, peek);
+                UpdatePlayerLevel(view, player, deltaTime);
                 return;
             }
 
@@ -181,19 +182,11 @@ namespace DynamicMaps.UI.Components
             if (Settings.ChangeMapLevelUpHotkey.Value.BetterIsDown())
             {
                 levelDelta++;
-                if (peek)
-                {
-                    _peekLevelChanged = true;
-                }
             }
             
             if (Settings.ChangeMapLevelDownHotkey.Value.BetterIsDown())
             {
                 levelDelta--;
-                if (peek)
-                {
-                    _peekLevelChanged = true;
-                }
             }
             
             var wheel = !peek && !dropdownOpen ? Input.GetAxis("Mouse ScrollWheel") : 0f;
@@ -206,6 +199,7 @@ namespace DynamicMaps.UI.Components
             if (levelDelta != 0)
             {
                 _viewport.ChangeLevelBy(levelDelta);
+                _levelChangedByUser = true;
             }
 
             if (GameUtils.IsInRaid() && Settings.CenterOnPlayerHotkey.Value.BetterIsDown() && FreecamSupport.TryGetViewpoint(player, out var centerViewpoint))
@@ -317,7 +311,7 @@ namespace DynamicMaps.UI.Components
                 CommitZoom();
                 _zoomInputActive = false;
             }
-            UpdatePlayerLevel(view, player, deltaTime, peek);
+            UpdatePlayerLevel(view, player, deltaTime);
         }
 
         internal void SelectPlayerLevel(MapView view, Player player)
@@ -328,9 +322,9 @@ namespace DynamicMaps.UI.Components
             }
         }
 
-        private void UpdatePlayerLevel(MapView view, Player player, float deltaTime, bool peek)
+        private void UpdatePlayerLevel(MapView view, Player player, float deltaTime)
         {
-            if (!_autoLevel || !GameUtils.IsInRaid() || (peek && _peekLevelChanged))
+            if (!_autoLevel || !GameUtils.IsInRaid() || _levelChangedByUser)
             {
                 return;
             }

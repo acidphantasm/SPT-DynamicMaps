@@ -44,7 +44,8 @@ namespace DynamicMaps.UI.Components
         }
         private MapDisplayMode NormalDisplayMode
         {
-            get => MapScreen.HasExternalDisplay ? MapDisplayMode.External : ShouldShowMiniMap ? MapDisplayMode.Mini : MapDisplayMode.Hidden;
+            get => MapScreen.HasExternalDisplay ? MapScreen.ExternalDisplayMode
+                : ShouldShowMiniMap ? MapDisplayMode.Mini : MapDisplayMode.Hidden;
         }
 
         internal static MapPeekComponent Create(GameObject parent)

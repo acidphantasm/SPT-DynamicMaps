@@ -11,6 +11,7 @@ namespace DynamicMaps.UI.Components
     internal sealed class MainMapController
     {
         private readonly MainMapViewport _viewport = new();
+        private readonly bool _saveZoom;
         
         private bool _retainPosition;
         private bool _autoCenter;
@@ -35,6 +36,11 @@ namespace DynamicMaps.UI.Components
         private float _centerTime;
         private MapViewportState _centerFrom;
         private MapViewportState _centerTo;
+
+        internal MainMapController(bool saveZoom = true)
+        {
+            _saveZoom = saveZoom;
+        }
 
         internal MapViewportState State
         {
@@ -260,11 +266,9 @@ namespace DynamicMaps.UI.Components
                 {
                     focus = MathUtils.ConvertToMapPosition(zoomViewpoint.Position);
                 }
-                else if (_zoomToMouse)
+                else if (_zoomToMouse && TryGetCursorMapPosition(view, out var cursorPosition))
                 {
-                    RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                        view.RectTransform, Input.mousePosition, null, out var localPoint);
-                    focus = localPoint;
+                    focus = cursorPosition;
                 }
                 
                 _viewport.ZoomAround(_viewport.State.Zoom * (1f + keyboardZoom * _zoomSpeed * deltaTime), focus);
@@ -279,8 +283,8 @@ namespace DynamicMaps.UI.Components
                     _scrollTarget = _viewport.State.Zoom;
                 }
                 _scrollTarget = Mathf.Clamp(_scrollTarget * (1f + wheel * 1.75f), _viewport.ZoomMin, _viewport.ZoomMax);
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(view.RectTransform, Input.mousePosition, null, out var localPoint);
-                _scrollFocus = localPoint;
+                _scrollFocus = TryGetCursorMapPosition(view, out var cursorPosition)
+                    ? cursorPosition : _viewport.State.Center;
                 _zoomInputActive = true;
             }
 
@@ -326,7 +330,7 @@ namespace DynamicMaps.UI.Components
 
         private void UpdatePlayerLevel(MapView view, Player player, float deltaTime, bool peek)
         {
-            if (!_autoLevel || !GameUtils.IsInRaid() || peek && _peekLevelChanged)
+            if (!_autoLevel || !GameUtils.IsInRaid() || (peek && _peekLevelChanged))
             {
                 return;
             }
@@ -369,7 +373,24 @@ namespace DynamicMaps.UI.Components
                 return;
             }
             _requestedZoom = _viewport.NormalizedZoom;
-            Settings.ZoomMainMap.Value = _requestedZoom;
+            if (_saveZoom)
+            {
+                Settings.ZoomMainMap.Value = _requestedZoom;
+            }
+        }
+
+        private static bool TryGetCursorMapPosition(MapView view, out Vector2 position)
+        {
+            var canvas = view.GetComponentInParent<Canvas>()?.rootCanvas;
+            var camera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay
+                ? canvas.worldCamera : null;
+            if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay && camera == null)
+            {
+                position = default;
+                return false;
+            }
+            return RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                view.RectTransform, Input.mousePosition, camera, out position);
         }
     }
 

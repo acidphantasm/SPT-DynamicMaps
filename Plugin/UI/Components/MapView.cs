@@ -95,16 +95,14 @@ namespace DynamicMaps.UI.Components
             return marker;
         }
 
-        public TransformMapMarker AddTransformMarker(Transform followingTransform, string markerName, string category, Color color,
-                                                     string imagePath, Vector2 size, Sprite sprite = null)
+        public TransformMapMarker AddTransformMarker(Transform followingTransform, string markerName, string category, Color color, string imagePath, Vector2 size, Sprite sprite = null)
         {
             var marker = TransformMapMarker.Create(followingTransform, MapMarkerContainer, imagePath, color, markerName, category, size, -CoordinateRotation, 1f/_zoomCurrent, sprite);
             AddMapMarker(marker);
             return marker;
         }
 
-        public TransformMapMarker AddTransformMarker(Transform followingTransform, string markerName, string category, Color color,
-                                                     Sprite sprite)
+        public TransformMapMarker AddTransformMarker(Transform followingTransform, string markerName, string category, Color color, Sprite sprite)
         {
             return AddTransformMarker(followingTransform, markerName, category, color, null, MarkerSize, sprite);
         }
@@ -409,7 +407,8 @@ namespace DynamicMaps.UI.Components
         Main,
         Peek,
         Mini,
-        External
+        ExternalMini,
+        ExternalMain
     }
 
 }

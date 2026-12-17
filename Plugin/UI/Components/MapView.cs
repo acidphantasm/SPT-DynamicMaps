@@ -29,6 +29,7 @@ namespace DynamicMaps.UI.Components
         private GameObject MapLayerContainer { get; set; }
 
         private float _zoomCurrent = 1f;
+        private float _markerScale = 1f;
 
         private readonly List<MapMarker> _markers = [];
         private readonly List<MapLayer> _layers = [];
@@ -67,6 +68,8 @@ namespace DynamicMaps.UI.Components
                 return;
             }
 
+            marker.SetMarkerScale(_markerScale);
+
             // hook marker position changed event up, so that when markers change position, they get notified
             // about layer status
             marker.OnPositionChanged += UpdateLayerBound;
@@ -75,6 +78,20 @@ namespace DynamicMaps.UI.Components
             marker.ContainingMapView = this;
 
             _markers.Add(marker);
+        }
+
+        internal void SetMarkerScale(float scale)
+        {
+            if (Mathf.Approximately(_markerScale, scale))
+            {
+                return;
+            }
+
+            _markerScale = scale;
+            foreach (var marker in _markers)
+            {
+                marker.SetMarkerScale(scale);
+            }
         }
 
         public MapMarker AddMapMarker(MapMarkerDef markerDef)

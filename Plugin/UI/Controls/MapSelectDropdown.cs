@@ -175,6 +175,26 @@ namespace DynamicMaps.UI.Controls
             return !string.IsNullOrWhiteSpace(location) && _mapDefs.Values.Any(x => x.MapInternalNames.Contains(location, StringComparer.OrdinalIgnoreCase));
         }
 
+        internal MapDef GetPreferredMapDef(string location)
+        {
+            if (string.IsNullOrWhiteSpace(location))
+            {
+                return null;
+            }
+
+            var choices = GetMapChoices(location);
+            if (choices.TryGetValue(Settings.GetPreferredMap(location), out var preferred))
+            {
+                return preferred;
+            }
+
+            foreach (var fallback in choices.Values)
+            {
+                return fallback;
+            }
+            return null;
+        }
+
         public void LoadPreferredMap(string location)
         {
             var choices = GetMapChoices(location);

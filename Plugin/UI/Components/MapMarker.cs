@@ -126,6 +126,7 @@ namespace DynamicMaps.UI.Components
         }
 
         private Vector2 _size = new Vector2(30f, 30f);
+        private float _markerScale = 1f;
         public Vector2 Size
         {
             get
@@ -136,10 +137,27 @@ namespace DynamicMaps.UI.Components
             set
             {
                 _size = value;
-                RectTransform.sizeDelta = _size;
-                Image.GetRectTransform().sizeDelta = _size;
-                Label.GetRectTransform().sizeDelta = _size * LabelSizeMultiplier;
+                ApplySize();
             }
+        }
+
+        internal void SetMarkerScale(float scale)
+        {
+            if (Mathf.Approximately(_markerScale, scale))
+            {
+                return;
+            }
+
+            _markerScale = scale;
+            ApplySize();
+        }
+
+        private void ApplySize()
+        {
+            var size = _size * _markerScale;
+            RectTransform.sizeDelta = size;
+            Image.GetRectTransform().sizeDelta = size;
+            Label.GetRectTransform().sizeDelta = _size * LabelSizeMultiplier;
         }
 
         protected Dictionary<LayerStatus, float> ImageAlphaLayerStatus { get; set; } = new()

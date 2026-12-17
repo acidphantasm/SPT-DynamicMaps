@@ -40,6 +40,7 @@ namespace DynamicMaps.Config
 
         private const string DynamicMarkerTitle = "2. Dynamic Markers";
         public static ConfigEntry<string> MarkerPack;
+        public static ConfigEntry<float> MarkerScale;
         public static ConfigEntry<bool> ShowPlayerMarker;
         public static ConfigEntry<bool> ShowFriendlyPlayerMarkersInRaid;
         public static ConfigEntry<bool> ShowEnemyPlayerMarkersInRaid;
@@ -312,6 +313,15 @@ namespace DynamicMaps.Config
                 new ConfigDescription(
                     "PNG marker icons used for all maps. Missing icons use the default pack. Restart after installing addons with markers.",
                     new AcceptableValueList<string>(markerPacks.ToArray()),
+                    new ConfigurationManagerAttributes())));
+
+            ConfigEntries.Add(MarkerScale = config.Bind(
+                DynamicMarkerTitle,
+                "Marker Scale",
+                1f,
+                new ConfigDescription(
+                    "Scale marker icons on all map displays. 1 is the default size.",
+                    new AcceptableValueRange<float>(0.5f, 2f),
                     new ConfigurationManagerAttributes())));
 
             ConfigEntries.Add(ShowPlayerMarker = config.Bind(

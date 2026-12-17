@@ -341,6 +341,11 @@ namespace DynamicMaps.UI
                 : restoreMiniMap ? MapDisplayMode.Mini : MapDisplayMode.Hidden, true);
         }
 
+        public MapDef GetPreferredMapDef(string locationId)
+        {
+            return _mapSelectDropdown?.GetPreferredMapDef(locationId);
+        }
+
         public bool TryRegisterExternalMap(string ownerId, RectTransform host, string kind)
         {
             ExternalMapKind mapKind;
@@ -1068,6 +1073,7 @@ namespace DynamicMaps.UI
             _mainController.ReadConfig();
             _miniController.ReadConfig();
             _externalMaps.ReadConfig();
+            _mapView.SetMarkerScale(Settings.MarkerScale.Value);
             _transitionAnimations = Settings.MapTransitionEnabled.Value;
             
             var squareOutlineSize = Settings.MiniMapSquareOutlineSize.Value;

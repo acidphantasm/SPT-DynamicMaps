@@ -3,7 +3,6 @@ using System;
 using System.IO;
 using DynamicMaps.Data;
 using DynamicMaps.Utils;
-using Unity.VectorGraphics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -47,16 +46,13 @@ namespace DynamicMaps.UI.Components
         public bool IsOnDefaultLevel { get; set; }
 
         private MapLayerDef _def = new MapLayerDef();
+        private SvgMapRenderer _vectorRenderer;
+        private bool _loadVector;
+        private Color _tint = Color.white;
 
         public static MapLayer Create(GameObject parent, string name, MapLayerDef def, float degreesRotation)
         {
-            var sprite = TextureUtils.GetOrLoadMapSprite(def);
-            if (sprite == null)
-            {
-                throw new InvalidDataException($"Unable to load map image: {def.ImagePath}");
-            }
-
-            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer));
+            var go = new GameObject(name, Il2CppType.Of<RectTransform>(), Il2CppType.Of<CanvasRenderer>());
             go.layer = parent.layer;
             go.transform.SetParent(parent.transform);
             go.ResetRectTransform();
@@ -79,25 +75,57 @@ namespace DynamicMaps.UI.Components
             layer.Name = name;
             layer._def = def;
 
-            // load image
-            if (Path.GetExtension(def.ImagePath).Equals(".svg", StringComparison.OrdinalIgnoreCase))
+            layer._loadVector = string.Equals(Path.GetExtension(def.ImagePath), ".svg", StringComparison.OrdinalIgnoreCase);
+            if (!layer._loadVector)
             {
-                var image = go.AddComponent<SVGImage>();
-                image.preserveAspect = false;
-                image.sprite = sprite;
-                layer.Image = image;
+                layer.LoadImageLayer();
             }
-            else
-            {
-                var image = go.AddComponent<Image>();
-                image.preserveAspect = false;
-                image.sprite = sprite;
-                layer.Image = image;
-            }
-
-            layer.Image.raycastTarget = false;
 
             return layer;
+        }
+
+        private void LateUpdate()
+        {
+            if (!_loadVector && _vectorRenderer == null)
+            {
+                return;
+            }
+
+            try
+            {
+                if (_loadVector)
+                {
+                    _loadVector = false;
+                    _vectorRenderer = new SvgMapRenderer(gameObject, _def.ImagePath);
+                    _vectorRenderer.Submit(_tint);
+                    Plugin.Log.LogInfo($"Loaded vector SVG layer {_def.ImagePath}");
+                    return;
+                }
+
+                _vectorRenderer.Submit(_tint);
+            }
+            catch (Exception e)
+            {
+                _vectorRenderer?.Dispose();
+                _vectorRenderer = null;
+                Plugin.Log.LogWarning($"Unable to render vector SVG layer {_def.ImagePath}: {e}");
+            }
+        }
+
+        private void LoadImageLayer()
+        {
+            var sprite = TextureUtils.GetOrLoadMapSprite(_def);
+            var image = gameObject.AddComponent<Image>();
+            image.preserveAspect = false;
+            image.sprite = sprite;
+            image.raycastTarget = false;
+            image.color = _tint;
+            Image = image;
+        }
+
+        private void OnDestroy()
+        {
+            _vectorRenderer?.Dispose();
         }
 
         public bool IsCoordinateInLayer(Vector3 coordinate)
@@ -148,8 +176,8 @@ namespace DynamicMaps.UI.Components
 
             var isActive = true;
             var levelDelta = newLevel - Level;
-            var c = Mathf.Clamp01(Mathf.Pow(FadeMultiplierPerLayer, levelDelta));
-            var a = 1f;
+            var brightness = Mathf.Clamp01(Mathf.Pow(FadeMultiplierPerLayer, levelDelta));
+            var alpha = 1f;
 
             if (Status == LayerStatus.Hidden)
             {
@@ -157,13 +185,17 @@ namespace DynamicMaps.UI.Components
 
                 if (IsOnDefaultLevel)
                 {
-                    a = DefaultLevelFallbackAlpha;
+                    alpha = DefaultLevelFallbackAlpha;
                     isActive = true;
                 }
             }
 
             gameObject.SetActive(isActive);
-            Image.color = new Color(c, c, c, a);
+            _tint = new Color(brightness, brightness, brightness, alpha);
+            if (Image != null)
+            {
+                Image.color = _tint;
+            }
         }
     }
 }

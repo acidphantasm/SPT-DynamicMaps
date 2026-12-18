@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,6 +6,10 @@ namespace DynamicMaps.UI.Components
 {
     internal sealed class CircleMaskImage : Image
     {
+        public CircleMaskImage(IntPtr pointer) : base(pointer)
+        {
+        }
+
         private bool _circle;
 
         internal bool Circle
@@ -21,7 +26,7 @@ namespace DynamicMaps.UI.Components
             }
         }
 
-        protected override void OnPopulateMesh(VertexHelper vertices)
+        public override void OnPopulateMesh(VertexHelper vertices)
         {
             if (!_circle)
             {

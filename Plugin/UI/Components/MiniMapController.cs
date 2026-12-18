@@ -43,9 +43,9 @@ namespace DynamicMaps.UI.Components
             _zoomInputActive = false;
         }
 
-        internal void Open(MapDef definition, Vector2 size)
+        internal void Open(MapDef definition, Vector2 size, float? maximumZoom = null)
         {
-            _viewport.Configure(definition, size, _zoomDirty ? _requestedZoom : _viewport.NormalizedZoom);
+            _viewport.Configure(definition, size, _zoomDirty ? _requestedZoom : _viewport.NormalizedZoom, maximumZoom);
             _zoomDirty = false;
             _levelTimer = 0f;
         }
@@ -133,7 +133,7 @@ namespace DynamicMaps.UI.Components
             Initialized = false;
         }
 
-        internal void Configure(MapDef definition, Vector2 size, float normalizedZoom)
+        internal void Configure(MapDef definition, Vector2 size, float normalizedZoom, float? maximumZoom)
         {
             if (!Initialized || Definition != definition)
             {
@@ -143,9 +143,8 @@ namespace DynamicMaps.UI.Components
             
             Definition = definition;
             
-            var mapSize = MathUtils.GetRotatedRectangle(definition.Bounds.Max - definition.Bounds.Min, definition.CoordinateRotation);
-            ZoomMin = Mathf.Min(size.x / mapSize.x, size.y / mapSize.y) / 1.1f;
-            ZoomMax = ZoomMin * 10f;
+            ZoomMin = MainMapViewport.GetFitZoom(definition, size);
+            ZoomMax = Mathf.Max(ZoomMin, maximumZoom ?? ZoomMin * MainMapViewport.ZoomRange);
             
             SetNormalizedZoom(normalizedZoom);
             Initialized = true;

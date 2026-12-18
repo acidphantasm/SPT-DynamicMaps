@@ -390,6 +390,8 @@ namespace DynamicMaps.UI.Components
 
     internal sealed class MainMapViewport
     {
+        internal const float ZoomRange = 10f;
+
         internal MapDef Definition { get; private set; }
         internal bool Initialized { get; private set; }
         internal MapViewportState State;
@@ -413,12 +415,17 @@ namespace DynamicMaps.UI.Components
             
             Definition = definition;
             
-            var mapSize = MathUtils.GetRotatedRectangle(definition.Bounds.Max - definition.Bounds.Min, definition.CoordinateRotation);
-            ZoomMin = Mathf.Min(size.x / mapSize.x, size.y / mapSize.y) / 1.1f;
-            ZoomMax = ZoomMin * 10f;
+            ZoomMin = GetFitZoom(definition, size);
+            ZoomMax = ZoomMin * ZoomRange;
             
             SetNormalizedZoom(normalizedZoom);
             Initialized = true;
+        }
+
+        internal static float GetFitZoom(MapDef definition, Vector2 size)
+        {
+            var mapSize = MathUtils.GetRotatedRectangle(definition.Bounds.Max - definition.Bounds.Min, definition.CoordinateRotation);
+            return Mathf.Min(size.x / mapSize.x, size.y / mapSize.y) / 1.1f;
         }
 
         internal void SetNormalizedZoom(float normalizedZoom)

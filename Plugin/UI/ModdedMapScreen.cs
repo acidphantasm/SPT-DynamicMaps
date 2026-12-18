@@ -581,7 +581,9 @@ namespace DynamicMaps.UI
                 var player = GameUtils.GetMainPlayer();
                 if (mode == MapDisplayMode.Mini)
                 {
-                    _miniController.Open(definition, _targetLayout.Size);
+                    var mainMapSize = GetLayout(MapDisplayMode.Main).Size;
+                    var maximumZoom = MainMapViewport.GetFitZoom(definition, mainMapSize) * MainMapViewport.ZoomRange;
+                    _miniController.Open(definition, _targetLayout.Size, maximumZoom);
                 }
                 else if (mode == MapDisplayMode.ExternalMini)
                 {

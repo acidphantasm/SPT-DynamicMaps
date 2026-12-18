@@ -1,8 +1,6 @@
-using System;
 using System.Reflection;
 using DynamicMaps.Utils;
-using SPT.Reflection.Patching;
-using EFT;
+using SPTushonka.Reflection.Patching;
 using EFT.UI;
 using HarmonyLib;
 
@@ -14,7 +12,8 @@ namespace DynamicMaps.Patches
         
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(EftBattleUIScreen), nameof(EftBattleUIScreen.Show), new Type[] { typeof(GamePlayerOwner) });
+            return AccessTools.Method(typeof(EftBattleUIScreen.RaidBattleUIScreenController),
+                nameof(EftBattleUIScreen.RaidBattleUIScreenController.ShowAction));
         }
 
         [PatchPostfix]

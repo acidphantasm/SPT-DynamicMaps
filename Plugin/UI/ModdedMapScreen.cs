@@ -1,3 +1,4 @@
+using Il2CppInterop.Runtime;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,6 +22,10 @@ namespace DynamicMaps.UI
 {
     public class ModdedMapScreen : MonoBehaviour
     {
+        public ModdedMapScreen(IntPtr pointer) : base(pointer)
+        {
+        }
+
         private const string MapRelPath = "Maps";
         private static readonly Vector2 LevelSliderPosition = new(15f, 750f);
         private static readonly Vector2 MapSelectDropdownPosition = new(-780f, -50f);
@@ -112,11 +117,11 @@ namespace DynamicMaps.UI
 
         public class DmServerConfig
         {
-            public bool AllowShowFriendlyPlayerMarkersInRaid;
-            public bool AllowShowEnemyPlayerMarkersInRaid;
-            public bool AllowShowBossMarkersInRaid;
-            public bool AllowShowScavMarkersInRaid;
-            public bool AllowShowNonVanillaBotMarkersInRaid;
+            public bool AllowShowFriendlyPlayerMarkersInRaid { get; set; }
+            public bool AllowShowEnemyPlayerMarkersInRaid { get; set; }
+            public bool AllowShowBossMarkersInRaid { get; set; }
+            public bool AllowShowScavMarkersInRaid { get; set; }
+            public bool AllowShowNonVanillaBotMarkersInRaid { get; set; }
         }
 
         private struct MapLayout
@@ -172,8 +177,6 @@ namespace DynamicMaps.UI
             circleOutlineGo.transform.SetAsLastSibling();
             _circleMapOutlineRect = circleOutlineGo.GetRectTransform();
             _circleMapOutline = circleOutlineGo.AddComponent<CircleMapOutline>();
-            _circleMapOutline.color = Color.black;
-            _circleMapOutline.raycastTarget = false;
             _circleMapOutline.enabled = false;
 
             // set up scroll rect
@@ -240,7 +243,6 @@ namespace DynamicMaps.UI
             
             // load initial maps from path
             _mapSelectDropdown.LoadMapDefsFromPath(MapRelPath);
-            PrecacheMapLayerImages();
         }
 
         private void OnDestroy()
@@ -1214,8 +1216,8 @@ namespace DynamicMaps.UI
                 _mainParent = ParentTransform;
             }
             
-            _raidCanvas = new GameObject("DynamicMapsRaidCanvas", typeof(RectTransform), typeof(Canvas));
-            _raidCanvas.transform.SetParent(Plugin.Instance.transform, false);
+            _raidCanvas = new GameObject("DynamicMapsRaidCanvas", Il2CppType.Of<RectTransform>(), Il2CppType.Of<Canvas>());
+            DontDestroyOnLoad(_raidCanvas);
             
             var canvas = _raidCanvas.GetComponent<Canvas>();
             var sourceCanvas = Singleton<CommonUI>.Instance.EftBattleUIScreen?.GetComponentInParent<Canvas>() ?? Singleton<CommonUI>.Instance.GetComponentInParent<Canvas>();
@@ -1331,43 +1333,6 @@ namespace DynamicMaps.UI
                 RequestMode(_mode, false, true);
             }
         }
-
-        private void PrecacheMapLayerImages()
-        {
-            Singleton<CommonUI>.Instance.StartCoroutine(PrecacheCoroutine(_mapSelectDropdown.GetMapDefs()));
-        }
-
-        private static IEnumerator PrecacheCoroutine(IEnumerable<MapDef> mapDefs)
-        {
-            foreach (var mapDef in mapDefs)
-            {
-                if (mapDef.IsAddon)
-                {
-                    continue;
-                }
-
-                foreach (var layerDef in mapDef.Layers.Values)
-                {
-                    // just load sprite to cache it, one a frame
-                    Plugin.Log.LogInfo($"Precaching sprite: {layerDef.ImagePath}");
-                    if (!System.IO.Path.GetExtension(layerDef.ImagePath).Equals(".svg", StringComparison.OrdinalIgnoreCase))
-                    {
-                        continue;
-                    }
-                    
-                    try
-                    {
-                        SvgUtils.GetOrLoadCachedSprite(layerDef);
-                    }
-                    catch (Exception e)
-                    {
-                        Plugin.Log.LogError($"Failed to precache {layerDef.ImagePath}: {e}");
-                    }
-                    yield return null;
-                }
-            }
-        }
-
     }
 
 }

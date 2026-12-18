@@ -6,13 +6,20 @@ using DynamicMaps.Patches;
 using EFT;
 using EFT.Interactive;
 using EFT.Interactive.SecretExfiltrations;
-using Newtonsoft.Json;
+using System.Text.Json;
 using UnityEngine;
 
 namespace DynamicMaps.Utils
 {
     public static class DumpUtils
     {
+        private static readonly JsonSerializerOptions JsonOptions = new()
+        {
+            IncludeFields = true,
+            IgnoreReadOnlyProperties = true,
+            WriteIndented = true
+        };
+
         private const string ExtractCategory = "Extract";
         private const string ExtractImagePath = "Markers/exit.png";
 
@@ -111,7 +118,7 @@ namespace DynamicMaps.Utils
             }
 
             var mapName = GameUtils.GetCurrentMapInternalName();
-            var dumpString = JsonConvert.SerializeObject(dump, Formatting.Indented);
+            var dumpString = JsonSerializer.Serialize(dump, JsonOptions);
             File.WriteAllText(Path.Combine(Plugin.Path, $"{mapName}-extracts.json"), dumpString);
 
             Plugin.Log.LogInfo("Dumped extracts");
@@ -141,7 +148,7 @@ namespace DynamicMaps.Utils
             }
 
             var mapName = GameUtils.GetCurrentMapInternalName();
-            var dumpString = JsonConvert.SerializeObject(dump, Formatting.Indented);
+            var dumpString = JsonSerializer.Serialize(dump, JsonOptions);
             File.WriteAllText(Path.Combine(Plugin.Path, $"{mapName}-switches.json"), dumpString);
 
             Plugin.Log.LogInfo("Dumped switches");
@@ -174,7 +181,7 @@ namespace DynamicMaps.Utils
             }
 
             var mapName = GameUtils.GetCurrentMapInternalName();
-            var dumpString = JsonConvert.SerializeObject(dump, Formatting.Indented);
+            var dumpString = JsonSerializer.Serialize(dump, JsonOptions);
             File.WriteAllText(Path.Combine(Plugin.Path, $"{mapName}-locked.json"), dumpString);
 
             Plugin.Log.LogInfo("Dumped locks");

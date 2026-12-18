@@ -12,6 +12,10 @@ namespace DynamicMaps.UI.Controls
 {
     public class MapSelectDropdown : MonoBehaviour
     {
+        public MapSelectDropdown(IntPtr pointer) : base(pointer)
+        {
+        }
+
         private static readonly HashSet<string> AcceptableJsonExtensions = ["json", "jsonc"];
 
         public event Action<MapDef> OnMapSelected;
@@ -73,7 +77,13 @@ namespace DynamicMaps.UI.Controls
                 return;
             }
 
-            _dropdown.Show(_selectableMapDefs.Select(def => def.DisplayName));
+            var options = new Il2CppSystem.Collections.Generic.List<string>();
+            foreach (var def in _selectableMapDefs)
+            {
+                options.Add(def.DisplayName);
+            }
+
+            _dropdown.Show(options);
 
             gameObject.SetActive(_selectableMapDefs.Count > 1);
         }

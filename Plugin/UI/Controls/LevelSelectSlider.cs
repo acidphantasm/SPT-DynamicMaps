@@ -12,6 +12,10 @@ namespace DynamicMaps.UI.Controls
 {
     public class LevelSelectSlider : MonoBehaviour
     {
+        public LevelSelectSlider(IntPtr pointer) : base(pointer)
+        {
+        }
+
         private static readonly float LevelTextSize = 15f;
         private static readonly Vector2 LevelTextOffset = new Vector2(10f, 0f);
 

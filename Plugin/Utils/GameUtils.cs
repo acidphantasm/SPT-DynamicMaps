@@ -1,14 +1,11 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
-using SPT.Reflection.Utils;
+using SPTushonka.Reflection.Utils;
 using Comfort.Common;
 using DynamicMaps.Config;
 using EFT;
 using EFT.InventoryLogic;
 using EFT.Vehicle;
-using HarmonyLib;
 
 namespace DynamicMaps.Utils
 {
@@ -48,17 +45,6 @@ namespace DynamicMaps.Utils
             return HasRaidDetails(Singleton<GameWorld>.Instance);
         }
 
-        // reflection        
-        private static readonly FieldInfo PlayerCorpseField = AccessTools.Field(typeof(Player), "Corpse");
-        private static readonly FieldInfo PlayerLastAggressorField = AccessTools.Field(typeof(Player), "LastAggressor");
-        
-        private static readonly Type ProfileInterface = typeof(IEftSession).GetInterfaces().First(i =>
-            {
-                var properties = i.GetProperties();
-                return properties.Length == 2 &&
-                       properties.Any(p => p.Name == "Profile");
-            });
-        private static readonly PropertyInfo SessionProfileProperty = AccessTools.Property(ProfileInterface, "Profile");
         
         private static IEftSession Session
         {
@@ -67,7 +53,7 @@ namespace DynamicMaps.Utils
         
         private static Profile PlayerProfile
         {
-            get => SessionProfileProperty.GetValue(Session) as Profile;
+            get => Session?.Profile;
         }
 
         private static readonly HashSet<WildSpawnType> TrackedBosses =
@@ -209,7 +195,7 @@ namespace DynamicMaps.Utils
 
         public static bool DidMainPlayerKill(this IPlayer player)
         {
-            var aggressor = PlayerLastAggressorField.GetValue(player) as IPlayer;
+            var aggressor = (player as Player)?.LastAggressor;
             if (aggressor == null)
             {
                 return false;
@@ -226,7 +212,7 @@ namespace DynamicMaps.Utils
 
         public static bool DidTeammateKill(this IPlayer player)
         {
-            var aggressor = PlayerLastAggressorField.GetValue(player) as IPlayer;
+            var aggressor = (player as Player)?.LastAggressor;
             if (aggressor == null || string.IsNullOrEmpty(aggressor.GroupId))
             {
                 return false;
@@ -249,7 +235,7 @@ namespace DynamicMaps.Utils
 
         public static bool HasCorpse(this Player player)
         {
-            return PlayerCorpseField.GetValue(player) != null;
+            return player.Corpse != null;
         }
 
         public static bool IsHeadlessClient(this IPlayer player)

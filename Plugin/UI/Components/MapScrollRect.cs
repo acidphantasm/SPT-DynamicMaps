@@ -1,10 +1,15 @@
 ﻿namespace DynamicMaps.UI.Components;
 
+using System;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 
 public class MapScrollRect : ScrollRect
 {
+    public MapScrollRect(IntPtr pointer) : base(pointer)
+    {
+    }
+
     public System.Action OnBeginDragCallback;
     public System.Action OnDragCallback;
 

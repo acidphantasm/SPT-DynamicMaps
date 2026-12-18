@@ -1,3 +1,4 @@
+using System;
 using DynamicMaps.ExternalModSupport;
 using DynamicMaps.Utils;
 using UnityEngine;
@@ -6,6 +7,10 @@ namespace DynamicMaps.UI.Controls
 {
     public class PlayerPositionText : AbstractTextControl
     {
+        public PlayerPositionText(IntPtr pointer) : base(pointer)
+        {
+        }
+
         public static PlayerPositionText Create(GameObject parent, float fontSize)
         {
             var text = Create<PlayerPositionText>(parent, "PlayerPositionText", fontSize);

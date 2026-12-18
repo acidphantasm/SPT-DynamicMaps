@@ -53,11 +53,7 @@ namespace DynamicMaps.Utils
 
             if (_questItems == null)
             {
-                _questItems = Traverse.Create(gameWorld)
-                    .Field("LootItems")
-                    .Field("_iteration")
-                    .GetValue<List<LootItem>>()
-                    .Where(i => i.Item.QuestItem).ToList();
+                _questItems = gameWorld.QuestItemsList.ToList();
             }
         }
 
@@ -95,7 +91,7 @@ namespace DynamicMaps.Utils
             return markers;
         }
 
-        private static IEnumerable<MapMarkerDef> GetMarkerDefsForQuest(Player player, QuestDataClass quest)
+        private static IEnumerable<MapMarkerDef> GetMarkerDefsForQuest(Player player, QuestStatusData quest)
         {
             var markers = new List<MapMarkerDef>();
 
@@ -141,7 +137,8 @@ namespace DynamicMaps.Utils
             {
                 case ConditionZone zoneCondition:
                 {
-                    foreach (var position in GetPositionsForZoneId(zoneCondition.zoneId))
+                    foreach (var zoneId in zoneCondition.zoneIds)
+                    foreach (var position in GetPositionsForZoneId(zoneId))
                     {
                         yield return position;
                     }
@@ -240,7 +237,7 @@ namespace DynamicMaps.Utils
             }
         }
 
-        private static IEnumerable<Condition> GetIncompleteQuestConditions(Player player, QuestDataClass quest)
+        private static IEnumerable<Condition> GetIncompleteQuestConditions(Player player, QuestStatusData quest)
         {
             // TODO: Template.Conditions is a GClass reference
             if (quest?.Template?.Conditions == null)
@@ -274,7 +271,7 @@ namespace DynamicMaps.Utils
             }
         }
 
-        private static IEnumerable<QuestDataClass> GetIncompleteQuests(Player player)
+        private static IEnumerable<QuestStatusData> GetIncompleteQuests(Player player)
         {
             var questController = player.QuestController;
             if (questController == null)
@@ -290,7 +287,7 @@ namespace DynamicMaps.Utils
                 yield break;
             }
 
-            var questsList = quests.list_1;
+            var questsList = quests._questsData;
             if (questsList == null)
             {
                 Plugin.Log.LogError($"Not able to get quests for player: {player.Id}, questsList is null");
@@ -313,7 +310,7 @@ namespace DynamicMaps.Utils
             }
         }
 
-        private static bool IsConditionCompleted(Player player, QuestDataClass questData, Condition condition)
+        private static bool IsConditionCompleted(Player player, QuestStatusData questData, Condition condition)
         {
             // CompletedConditions is inaccurate (it doesn't reset when some quests do on death)
             // and also does not contain optional objectives, need to recheck if something is in there

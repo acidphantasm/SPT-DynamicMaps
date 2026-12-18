@@ -1,3 +1,4 @@
+using Il2CppInterop.Runtime;
 using System;
 using System.IO;
 using DynamicMaps.Data;
@@ -24,6 +25,10 @@ namespace DynamicMaps.UI.Components
 
     public class MapLayer : MonoBehaviour
     {
+        public MapLayer(IntPtr pointer) : base(pointer)
+        {
+        }
+
         private static readonly float FadeMultiplierPerLayer = 0.5f;
         private static readonly float DefaultLevelFallbackAlpha = 0.1f;
 

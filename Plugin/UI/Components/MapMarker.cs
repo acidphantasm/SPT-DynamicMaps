@@ -5,13 +5,16 @@ using DynamicMaps.Data;
 using DynamicMaps.Utils;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace DynamicMaps.UI.Components
 {
-    public class MapMarker : MonoBehaviour, ILayerBound, IPointerEnterHandler, IPointerExitHandler
+    public class MapMarker : MonoBehaviour, ILayerBound
     {
+        public MapMarker(IntPtr pointer) : base(pointer)
+        {
+        }
+
         // TODO: this seems... not great?
         private static Dictionary<string, Dictionary<LayerStatus, float>> CategoryImageAlphaLayerStatus { get; }
             = new()
@@ -350,7 +353,7 @@ namespace DynamicMaps.UI.Components
             gameObject.SetActive(labelAlpha > 0f || imageAlpha > 0f);
         }
 
-        public void OnPointerEnter(PointerEventData eventData)
+        internal void RevealLabel()
         {
             TrySetOutlineAndResize();
 
@@ -359,7 +362,7 @@ namespace DynamicMaps.UI.Components
             HandleNewLayerStatus(LayerStatus.FullReveal);
         }
 
-        public void OnPointerExit(PointerEventData eventData)
+        internal void HideRevealedLabel()
         {
             _isInFullReveal = false;
             OnPositionChanged?.Invoke(this);

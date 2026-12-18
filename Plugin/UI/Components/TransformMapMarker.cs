@@ -31,7 +31,7 @@ namespace DynamicMaps.UI.Components
             return marker;
         }
 
-        public TransformMapMarker()
+        public TransformMapMarker(IntPtr pointer) : base(pointer)
         {
             ImageAlphaLayerStatus[LayerStatus.Hidden] = 0.25f;
             ImageAlphaLayerStatus[LayerStatus.Underneath] = 0.25f;

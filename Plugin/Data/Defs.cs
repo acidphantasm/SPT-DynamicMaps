@@ -1,7 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Newtonsoft.Json;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using UnityEngine;
 
 namespace DynamicMaps.Data
@@ -93,11 +94,20 @@ namespace DynamicMaps.Data
         public string Author { get; set; }
         public string AuthorLink { get; set; }
 
+        private static readonly JsonSerializerOptions JsonOptions = new()
+        {
+            IncludeFields = true,
+            PropertyNameCaseInsensitive = true,
+            ReadCommentHandling = JsonCommentHandling.Skip,
+            AllowTrailingCommas = true,
+            NumberHandling = JsonNumberHandling.AllowReadingFromString
+        };
+
         public static MapDef LoadFromPath(string absolutePath, string addonName = null)
         {
             try
             {
-                var mapDef = JsonConvert.DeserializeObject<MapDef>(File.ReadAllText(absolutePath));
+                var mapDef = JsonSerializer.Deserialize<MapDef>(File.ReadAllText(absolutePath), JsonOptions);
                 if (mapDef?.Bounds == null || mapDef.Layers == null || mapDef.Layers.Count == 0 || mapDef.MapInternalNames == null || string.IsNullOrWhiteSpace(mapDef.DisplayName))
                 {
                     throw new InvalidDataException("Incomplete map definition");
@@ -119,7 +129,9 @@ namespace DynamicMaps.Data
 
                     layer.ImagePath = Path.GetFullPath(Path.Combine(mapDef.IsAddon ? Path.GetDirectoryName(absolutePath) : Plugin.Path, layer.ImagePath));
                     var extension = Path.GetExtension(layer.ImagePath);
-                    if (!extension.Equals(".svg", StringComparison.OrdinalIgnoreCase) && !extension.Equals(".png", StringComparison.OrdinalIgnoreCase) || !File.Exists(layer.ImagePath))
+                    var isSvg = extension.Equals(".svg", StringComparison.OrdinalIgnoreCase);
+                    var isPng = extension.Equals(".png", StringComparison.OrdinalIgnoreCase);
+                    if (!isSvg && !isPng || !File.Exists(layer.ImagePath))
                     {
                         throw new InvalidDataException($"Missing or unsupported map image: {layer.ImagePath}");
                     }

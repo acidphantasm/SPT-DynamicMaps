@@ -1,3 +1,4 @@
+using System;
 using DynamicMaps.ExternalModSupport;
 using DynamicMaps.Utils;
 using EFT;
@@ -30,7 +31,7 @@ namespace DynamicMaps.UI.Components
             return marker;
         }
 
-        public PlayerMapMarker()
+        public PlayerMapMarker(IntPtr pointer) : base(pointer)
         {
             ImageAlphaLayerStatus[LayerStatus.Hidden] = 0.25f;
             ImageAlphaLayerStatus[LayerStatus.Underneath] = 0.25f;

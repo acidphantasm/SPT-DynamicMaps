@@ -59,7 +59,10 @@ namespace DynamicMaps.ExternalModSupport.SamSWATHeliCrash
         {
             var gameWorld = Singleton<GameWorld>.Instance;
             var heliCrashWorldItem = gameWorld.FindItemWithWorldData("6223349b3136504a544d1608");
-            var (itemData, worldData) = heliCrashWorldItem.Value;
+            if (heliCrashWorldItem.Failed) return;
+
+            var itemData = heliCrashWorldItem.Value.Item1;
+            var worldData = heliCrashWorldItem.Value.Item2;
 
             if (itemData == null){
                 return;

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using BepInEx.Configuration;
+using BepInEx.Unity.IL2CPP.Configuration;
 using DynamicMaps.ExternalModSupport;
 using DynamicMaps.Utils;
 using UnityEngine;
@@ -841,7 +842,7 @@ namespace DynamicMaps.Config
                 "Mini map zoom",
                 0.33f,
                 new ConfigDescription(
-                    "What zoom level should be used for the mini map. (0 is fully zoomed out, and 15 is fully zoomed in)",
+                    "What zoom level should be used for the mini map. (0 is fully zoomed out, and 1 is fully zoomed in)",
                     new AcceptableValueRange<float>(0f, 1f),
                     new ConfigurationManagerAttributes())));
 

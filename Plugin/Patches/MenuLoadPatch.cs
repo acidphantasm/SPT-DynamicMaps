@@ -1,8 +1,7 @@
 ﻿using DynamicMaps.UI;
-using Newtonsoft.Json;
-using SPT.Common.Http;
-using SPT.Reflection.Patching;
-using SPT.Reflection.Utils;
+using System.Text.Json;
+using SPTushonka.Common.Http;
+using SPTushonka.Reflection.Patching;
 using System;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -17,9 +16,7 @@ namespace DynamicMaps.Patches
 
         protected override MethodBase GetTargetMethod()
         {
-            return PatchConstants.EftTypes
-                .SingleCustom(x => x.GetField("Taxonomy", BindingFlags.Public | BindingFlags.Instance) != null)
-                .GetMethod("Create", BindingFlags.Public | BindingFlags.Static);
+            return typeof(EFT.Version).GetMethod(nameof(EFT.Version.Create), BindingFlags.Public | BindingFlags.Static);
         }
 
         [PatchPrefix]
@@ -49,7 +46,7 @@ namespace DynamicMaps.Patches
             try
             {
                 var payload = await RequestHandler.GetJsonAsync("/dynamicmaps/load");
-                var config = JsonConvert.DeserializeObject<DmServerConfig>(payload);
+                var config = JsonSerializer.Deserialize<DmServerConfig>(payload);
                 return config ?? throw new InvalidOperationException("Server config was empty");
 
             }

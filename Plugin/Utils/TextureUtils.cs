@@ -15,21 +15,14 @@ namespace DynamicMaps.Utils
 
         public static Sprite GetOrLoadMapSprite(MapLayerDef def)
         {
-            var extension = Path.GetExtension(def.ImagePath);
-            if (extension.Equals(".svg", StringComparison.OrdinalIgnoreCase))
-            {
-                return SvgUtils.GetOrLoadCachedSprite(def);
-            }
-            
+            var absolutePath = Path.GetFullPath(Path.Combine(Plugin.Path, def.ImagePath));
+            if (MapSpriteCache.TryGetValue(absolutePath, out var sprite))
+                return sprite;
+
+            var extension = Path.GetExtension(absolutePath);
             if (!extension.Equals(".png", StringComparison.OrdinalIgnoreCase))
             {
-                throw new InvalidDataException($"Unsupported map image: {def.ImagePath}");
-            }
-
-            var absolutePath = Path.GetFullPath(Path.Combine(Plugin.Path, def.ImagePath ?? throw new InvalidOperationException()));
-            if (MapSpriteCache.TryGetValue(absolutePath, out var sprite))
-            {
-                return sprite;
+                throw new InvalidDataException($"Unsupported map image: {absolutePath}");
             }
 
             var texture = LoadTexture2DFromPath(absolutePath, out var imageRect);

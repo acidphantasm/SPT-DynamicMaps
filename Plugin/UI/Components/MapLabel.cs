@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using DynamicMaps.Data;
 using DynamicMaps.Utils;
@@ -8,6 +9,10 @@ namespace DynamicMaps.UI.Components
 {
     public class MapLabel : MonoBehaviour, ILayerBound
     {
+        public MapLabel(IntPtr pointer) : base(pointer)
+        {
+        }
+
         private string Text { get; set; }
         public string Category { get; protected set; }
 

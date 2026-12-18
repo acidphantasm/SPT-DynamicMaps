@@ -6,12 +6,17 @@ using DynamicMaps.Data;
 using DynamicMaps.Utils;
 using EFT;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace DynamicMaps.UI.Components
 {
     public class MapView : MonoBehaviour
     {
+        public MapView(IntPtr pointer) : base(pointer)
+        {
+        }
+
         private static readonly Vector2 MarkerSize = new Vector2(30, 30);
 
         public event Action<int> OnLevelSelected;
@@ -30,6 +35,7 @@ namespace DynamicMaps.UI.Components
 
         private float _zoomCurrent = 1f;
         private float _markerScale = 1f;
+        private MapMarker _hoveredMarker;
 
         private readonly List<MapMarker> _markers = [];
         private readonly List<MapLayer> _layers = [];
@@ -54,6 +60,38 @@ namespace DynamicMaps.UI.Components
             // for some reason these don't follow creation order in some cases
             MapLayerContainer.transform.SetAsFirstSibling();
             MapMarkerContainer.transform.SetAsLastSibling();
+        }
+
+        private void LateUpdate()
+        {
+            var eventSystem = EventSystem.current;
+            var inputModule = eventSystem != null ? eventSystem.currentInputModule : null;
+            var pointerInput = inputModule?.TryCast<PointerInputModule>();
+            var pointer = pointerInput?.GetLastPointerEventData(PointerInputModule.kMouseLeftId);
+            var target = pointer?.pointerCurrentRaycast.gameObject;
+            var marker = target != null ? target.GetComponentInParent<MapMarker>() : null;
+            if (marker != null && marker.ContainingMapView != this)
+                marker = null;
+
+            SetHoveredMarker(marker);
+        }
+
+        private void OnDisable()
+        {
+            SetHoveredMarker(null);
+        }
+
+        private void SetHoveredMarker(MapMarker marker)
+        {
+            if (_hoveredMarker == marker)
+                return;
+
+            if (_hoveredMarker != null)
+                _hoveredMarker.HideRevealedLabel();
+
+            _hoveredMarker = marker;
+            if (_hoveredMarker != null)
+                _hoveredMarker.RevealLabel();
         }
 
         private void OnDestroy()
@@ -168,6 +206,9 @@ namespace DynamicMaps.UI.Components
             {
                 return;
             }
+
+            if (_hoveredMarker == marker)
+                SetHoveredMarker(null);
 
             _markers.Remove(marker);
             marker.OnPositionChanged -= UpdateLayerBound;

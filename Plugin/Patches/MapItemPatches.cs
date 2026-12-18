@@ -1,7 +1,7 @@
 ﻿using DynamicMaps.Config;
 using EFT.InventoryLogic;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Collections.Generic;
 using System.Reflection;
 using EFT.UI;
@@ -12,8 +12,8 @@ public class ShowViewButtonPatch : ModulePatch
 {
     protected override MethodBase GetTargetMethod()
     {
-        return AccessTools.Method(typeof(BaseItemContextInteractions),
-            nameof(BaseItemContextInteractions.IsActive));
+        return AccessTools.Method(typeof(ItemContextInteractionsSwitcher),
+            nameof(ItemContextInteractionsSwitcher.IsActive));
     }
 
     private static readonly HashSet<string> _mapsToIgnore = [
@@ -25,12 +25,15 @@ public class ShowViewButtonPatch : ModulePatch
     ];
 
     [PatchPostfix]
-    public static void PatchPrefix(BaseItemContextInteractions __instance, EItemInfoButton button, ref bool __result)
+    public static void PatchPrefix(ItemContextInteractionsSwitcher __instance, EItemInfoButton button, ref bool __result)
     {
         if (button is not EItemInfoButton.ViewMap || Settings.ReplaceMapScreen.Value) return;
 
-        var item = __instance.Item;
+        var item = __instance._item;
 
-        __result = !_mapsToIgnore.Contains(item.TemplateId);
+        if (item != null && _mapsToIgnore.Contains(item.TemplateId))
+        {
+            __result = false;
+        }
     }
 }

@@ -138,7 +138,7 @@ namespace DynamicMaps.DynamicMarkers
                 return;
 
             var icons = EFTHardSettings.Instance.StaticIcons;
-            var type = ItemViewFactory.GetItemType(item.Item.GetType());
+            var type = ItemViewFactory.GetItemType(item.Item.GetIl2CppType());
             
             var sprite = icons.ItemTypeSprites.GetValueOrDefault(type);
             

@@ -1,7 +1,6 @@
 using System.Reflection;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using EFT.UI;
-using EFT.UI.Map;
 using HarmonyLib;
 
 namespace DynamicMaps.Patches
@@ -16,7 +15,7 @@ namespace DynamicMaps.Patches
         [PatchPostfix]
         public static void PatchPostfix(CommonUI __instance)
         {
-            var mapScreen = Traverse.Create(__instance.InventoryScreen).Field("_mapScreen").GetValue<MapScreen>();
+            var mapScreen = __instance.InventoryScreen._mapScreen;
             
             Plugin.Instance.TryAttachToMapScreen(mapScreen);
         }

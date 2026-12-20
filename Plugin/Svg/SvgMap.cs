@@ -289,6 +289,20 @@ namespace DynamicMaps.Svg
                 return default;
             }
 
+            if (paint.StartsWith("rgba(", StringComparison.OrdinalIgnoreCase) && paint.EndsWith(')'))
+            {
+                var channels = paint[5..^1].Split(',');
+                if (channels.Length == 4 &&
+                    byte.TryParse(channels[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out var red) &&
+                    byte.TryParse(channels[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out var green) &&
+                    byte.TryParse(channels[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out var blue) &&
+                    float.TryParse(channels[3], NumberStyles.Float, CultureInfo.InvariantCulture, out var alpha) &&
+                    float.IsFinite(alpha))
+                {
+                    return new Color32(red, green, blue, (byte)Math.Round(255f * Math.Clamp(alpha, 0f, 1f) * opacity));
+                }
+            }
+
             if (paint.StartsWith('#'))
             {
                 var hex = paint[1..];

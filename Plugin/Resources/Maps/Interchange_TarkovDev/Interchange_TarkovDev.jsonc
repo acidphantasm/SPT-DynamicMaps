@@ -5,8 +5,8 @@
   "MapInternalNames": [ "Interchange" ],
   "CoordinateRotation": 180,
   "Bounds": {
-    "Min": {"x": -364, "y": -443},
-    "Max": {"x": 534, "y": 452}
+    "Min": {"x": -477.51, "y": -475},
+    "Max": {"x": 635, "y": 438.49}
   },
   "DefaultLevel": 0,
   "Layers": {
@@ -15,13 +15,13 @@
       "ImagePath": "Maps/Interchange_TarkovDev/Layers/Interchange-Ground_Level.svg",
       "TesselationIndex": 0,
       "ImageBounds": {
-        "Min": {"x": -364, "y": -443},
-        "Max": {"x": 534, "y": 452}
+        "Min": {"x": -477.51, "y": -446.57},
+        "Max": {"x": 610.59, "y": 438.49}
       },
       "GameBounds": [
         {
-          "Min": {"x": -364, "y": -443, "z": -100},
-          "Max": {"x": 534, "y": 452, "z": 100}
+          "Min": {"x": -477.51, "y": -446.57, "z": -100},
+          "Max": {"x": 610.59, "y": 438.49, "z": 100}
         }
       ]
     },
@@ -30,8 +30,8 @@
       "ImagePath": "Maps/Interchange_TarkovDev/Layers/Interchange-First_Floor.svg",
       "TesselationIndex": 0,
       "ImageBounds": {
-        "Min": {"x": -364, "y": -443},
-        "Max": {"x": 534, "y": 452}
+        "Min": {"x": -477.51, "y": -446.57},
+        "Max": {"x": 610.59, "y": 438.49}
       },
       "GameBounds": [
         {   // mall
@@ -45,8 +45,8 @@
       "ImagePath": "Maps/Interchange_TarkovDev/Layers/Interchange-Second_Floor.svg",
       "TesselationIndex": 0,
       "ImageBounds": {
-        "Min": {"x": -364, "y": -443},
-        "Max": {"x": 534, "y": 452}
+        "Min": {"x": -477.51, "y": -446.57},
+        "Max": {"x": 610.59, "y": 438.49}
       },
       "GameBounds": [
         {   // mall
@@ -481,9 +481,27 @@
       "Category": "Switch"
     },
     {
+      "Text": "Power Station Error Button",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": -211.2801, "y": -364.599, "z": 18.032 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Power Station Backup Power Lever",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": -204.0959, "y": -364.647, "z": 19.132 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Power Station Panel Enable Switch",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": -203.822, "y": -356.182, "z": 19.044 },
+      "Category": "Switch"
+    },
+    {
       "Text": "Emercom Checkpoint",
       "ImagePath": "Markers/exit.png",
-      "Position": { "x": -321.56, "y": 266.74, "z": 21.94955 },
+      "Position": { "x": -321.56, "y": 266.74, "z": 22.45 },
       "Category": "Extract",
       "ShowInRaid": false,
       "Color": { "r": 0.0, "g": 1.0, "b": 0.0, "a": 1.0 }
@@ -491,7 +509,7 @@
     {
       "Text": "Railway Exfil",
       "ImagePath": "Markers/exit.png",
-      "Position": { "x": 472.32, "y": -429.74, "z": 20.92 },
+      "Position": { "x": 474.82, "y": -433.99, "z": 20.92 },
       "Category": "Extract",
       "ShowInRaid": false,
       "Color": { "r": 0.0, "g": 1.0, "b": 0.0, "a": 1.0 }
@@ -499,7 +517,7 @@
     {
       "Text": "Power Station V-Ex",
       "ImagePath": "Markers/exit.png",
-      "Position": { "x": -251.92, "y": -367.13, "z": 21.72 },
+      "Position": { "x": -302.89, "y": -367.73, "z": 21.65 },
       "Category": "Extract",
       "ShowInRaid": false,
       "Color": { "r": 0.0, "g": 1.0, "b": 0.0, "a": 1.0 }
@@ -507,18 +525,26 @@
     {
       "Text": "Scav Camp (Co-Op)",
       "ImagePath": "Markers/exit.png",
-      "Position": { "x": 278.69, "y": -30.97, "z": 21.94955 },
+      "Position": { "x": -97.48, "y": -73.09, "z": 18.12 },
       "Category": "Extract",
       "ShowInRaid": false,
       "Color": { "r": 1.0, "g": 0.460784316, "b": 0.007843138, "a": 1.0 }
     },
     {
-      "Text": "Hole in the Fence",
+      "Text": "Path to River (Flare)",
       "ImagePath": "Markers/exit.png",
-      "Position": { "x": -219.92, "y": -37.02, "z": 22.79 },
+      "Position": { "x": 613.9, "y": 71.3, "z": 27.9 },
       "Category": "Extract",
       "ShowInRaid": false,
       "Color": { "r": 0.0, "g": 1.0, "b": 0.0, "a": 1.0 }
+    },
+    {
+      "Text": "Smugglers' Tunnel",
+      "ImagePath": "Markers/exit.png",
+      "Position": { "x": -138.53, "y": -175.11, "z": 22.50997 },
+      "Category": "Secret",
+      "ShowInRaid": false,
+      "Color": { "r": 0.1, "g": 0.6, "b": 0.6, "a": 1.0 }
     },
     {
       "Text": "Saferoom Exfil",
@@ -531,7 +557,7 @@
     {
       "Text": "Transit to Customs",
       "ImagePath": "Markers/transit.png",
-      "Position": { "x": 274.3, "y": 395.93, "z": 23.2799988 },
+      "Position": { "x": 280.73773, "y": 434.10873, "z": 23.279999 },
       "Category": "Transit",
       "ShowInRaid": false,
       "Color": { "r": 1.0, "g": 0.368627429, "b": 0.00627450971, "a": 1.0 }
@@ -539,7 +565,7 @@
     {
       "Text": "Transit to Streets of Tarkov",
       "ImagePath": "Markers/transit.png",
-      "Position": { "x": 263.1, "y": -444.4, "z": 24.1 },
+      "Position": { "x": 271.85, "y": -453.65, "z": 24.1 },
       "Category": "Transit",
       "ShowInRaid": false,
       "Color": { "r": 1.0, "g": 0.368627429, "b": 0.00627450971, "a": 1.0 }
@@ -651,10 +677,18 @@
     {
       "Text": "Grumpy's hideout",
       "ImagePath": "Markers/door_with_lock.png",
-      "Position": { "x": -199.4, "y": -348.68, "z": 21 },
+      "Position": { "x": -199.78625, "y": -348.20804, "z": 22.337002 },
       "Category": "LockedDoor",
       "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
       "AssociatedItemId": "664d3dd590294949fe2d81b7"
+    },
+    {
+      "Text": "Station 14-4 KORD",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": -203.899, "y": -355.383, "z": 18.637 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "68cc09872bdcc15c010c2668"
     }
   ]
 }

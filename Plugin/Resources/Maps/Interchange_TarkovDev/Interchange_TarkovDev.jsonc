@@ -481,21 +481,9 @@
       "Category": "Switch"
     },
     {
-      "Text": "Power Station Error Button",
-      "ImagePath": "Markers/lever.png",
-      "Position": { "x": -211.2801, "y": -364.599, "z": 18.032 },
-      "Category": "Switch"
-    },
-    {
       "Text": "Power Station Backup Power Lever",
       "ImagePath": "Markers/lever.png",
       "Position": { "x": -204.0959, "y": -364.647, "z": 19.132 },
-      "Category": "Switch"
-    },
-    {
-      "Text": "Power Station Panel Enable Switch",
-      "ImagePath": "Markers/lever.png",
-      "Position": { "x": -203.822, "y": -356.182, "z": 19.044 },
       "Category": "Switch"
     },
     {

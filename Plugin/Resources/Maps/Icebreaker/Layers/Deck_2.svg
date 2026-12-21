@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="Layer_1" version="1.1" viewBox="0 0 416 2100">
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8 {
+        stroke: #1a2632;
+        stroke-linejoin: round;
+      }
+
+      .st0, .st1, .st2, .st6 {
+        fill: none;
+      }
+
+      .st0, .st5, .st8 {
+        stroke-width: 2.4px;
+      }
+
+      .st1, .st3, .st4 {
+        stroke-width: 3.2px;
+      }
+
+      .st2 {
+        stroke-width: 3.6px;
+      }
+
+      .st3, .st4, .st5 {
+        fill: #70777f;
+      }
+
+      .st4, .st5 {
+        fill-rule: evenodd;
+      }
+
+      .st9 {
+        fill: #ffce00;
+      }
+
+      .st6, .st7 {
+        stroke-width: 2.88px;
+      }
+
+      .st7 {
+        fill: #71777f;
+      }
+
+      .st10 {
+        display: none;
+      }
+
+      .st11, .st8 {
+        fill: #1a2632;
+      }
+    </style>
+  </defs>
+  <g id="Deck_2" inkscape:groupmode="layer" inkscape:label="2 - Helipad">
+    <polygon class="st3" points="142.84 1582.68 267.52 1582.68 267.52 1523.56 142.84 1523.56 142.84 1582.68" />
+    <path class="st3" d="M358,1166v-300l-54-.03v-35.24h12v-13.67l-12-.17v-36l26.46-36.75c35.11-48.7-.22-80.25-29.37-50.14h-47.09v-99h32l82-98v-136l-96-93h-136l-90,91v146l72,90h40v99h-46c-23.32-29.22-71.21,3.89-26.75,54.78l26.75,34.33v36.22l-12,.11v11.29h12v35.24l-56,.03v302h-26v62.85l12.35-.15,2-41.85-.35,41.83v101.32h50v-67h-36v-73h36v-17.76h-16.6v-27h16.6v-256.24h222v257.39h16.11v24.79l-16.11.04v18.78h40v71h-38v67h53v-101h.13l-.23-41,.23,41h14.2l.67-63H358ZM314.78,708.67c9.02,0,9.01,14,0,14S305.77,708.67,314.78,708.67ZM95.44,722c-9.02,0-9-14,0-14S104.45,722,95.44,722Z" />
+    <rect class="st11" x="237.39" y="712" width="42.61" height="96.28" />
+    <rect class="st11" x="138.75" y="808.17" width="37.25" height="81.83" />
+    <rect class="st11" x="138.75" y="712" width="37.25" height="40.72" />
+    <path id="Walls_2" class="st2" d="M176,772.28v118.72M176,712v40.72h-36.83l-.42,55.45h37.25M237.9,830.73l.22,60.27M237.39,712l.42,96.28h42.19M212,700.94l23.61,11.06h44.39v179M138.75,891v-179h70.64" />
+    <path id="Stairs_2" class="st9" d="M124,646h36v12h-36V646ZM252,646h36v12h-36V646ZM100,829h12v36h-12V829ZM304,829h12v36h-12V829ZM192,877h40v12h-40V877ZM31,1190h12v39h-12V1190ZM372,1190h12v39h-12V1190ZM80,1279h12v39h-12V1279Z" />
+    <line class="st2" x1="152.35" y1="711.05" x2="152.55" y2="694.17" />
+    <line class="st2" x1="264.06" y1="711.05" x2="264.26" y2="694.17" />
+    <rect class="st9" x="320.11" y="1276.67" width="12" height="39" />
+    <path class="st9" d="M160.08,1554.83c27.39,9.42,38.75,9.98,65.39-2.8l6.89,18.48c-24.36,14.38-49.56,14.38-78.11,2.82L160.08,1554.83Z" />
+  </g>
+</svg>

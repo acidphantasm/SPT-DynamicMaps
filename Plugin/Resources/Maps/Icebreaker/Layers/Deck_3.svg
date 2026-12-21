@@ -1,0 +1,72 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="Layer_1" version="1.1" viewBox="0 0 416 2100">
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8 {
+        stroke: #1a2632;
+        stroke-linejoin: round;
+      }
+
+      .st0, .st1, .st2, .st6 {
+        fill: none;
+      }
+
+      .st0, .st5, .st8 {
+        stroke-width: 2.4px;
+      }
+
+      .st1, .st3, .st4 {
+        stroke-width: 3.2px;
+      }
+
+      .st2 {
+        stroke-width: 3.6px;
+      }
+
+      .st3, .st4, .st5 {
+        fill: #70777f;
+      }
+
+      .st4, .st5 {
+        fill-rule: evenodd;
+      }
+
+      .st9 {
+        fill: #ffce00;
+      }
+
+      .st6, .st7 {
+        stroke-width: 2.88px;
+      }
+
+      .st7 {
+        fill: #71777f;
+      }
+
+      .st10 {
+        display: none;
+      }
+
+      .st11, .st8 {
+        fill: #1a2632;
+      }
+    </style>
+  </defs>
+  <g id="Deck_3" inkscape:groupmode="layer" inkscape:label="3 - Gym and Canteen">
+    <path id="Walkable_deck_3" class="st4" d="M138.75,712h37.25v179h-82l-.21,450.01h48.21v20.99h0v48h126v-46h0v-23h50l-2-450h-77.88l-.12-179h42l.64,153.68,57.36.31v50.01l14,8v52l-12,7v209.13l10-.13v138h-10v35h-46v85h54v72h-54v80h56v82H58v-72l.13-10h58.2l-.33-83h-58v-67h58v-32h-58v-46h58v-10h-50v-34h-8v-136l12-.21v-210.79l-16-8v-52l16-7v-50.01h68.75V712Z" />
+    <path id="Walls_3" class="st2" d="M115.9,1373.33v20M115.9,1409.24v76.89M115.91,1502.68l.13,16.78M294,1450v36.13M294,1502.68v19.32M142,1409.24v76.89M142,1502.68v15.32h126v-15.32M268,1486.13v-76.89M142,1539.89v57.11h126v-57.78M108.85,1602h10.11M238.46,1620.13l29.54.14v-25.27M187.29,1619.86l36.34.2M142,1596v23.63l30.79.15M100,1641.29v42.71M310,1641.29v42.71" />
+    <path id="Stairs_3" class="st9" d="M100,829h12v39h-12V829ZM162,837h12v40h-12V837ZM240,837h12v40h-12V837ZM304,829h12v39h-12V829ZM80,1280h12v36h-12V1280ZM320,1280h12v36h-12V1280Z" />
+    <rect class="st11" x="142" y="1580.89" width="124.59" height="16.11" />
+    <path class="st9" d="M160.08,1554.83c27.39,9.42,38.75,9.98,65.39-2.8l6.89,18.48c-24.36,14.38-49.56,14.38-78.11,2.82L160.08,1554.83Z" />
+    <line class="st1" x1="66" y1="1330" x2="73.12" y2="1329.95" />
+    <line class="st1" x1="334.24" y1="1329.99" x2="340" y2="1330" />
+    <line class="st1" x1="317.95" y1="1330.04" x2="324" y2="1330.01" />
+    <line class="st1" x1="83.79" y1="1329.99" x2="93.12" y2="1329.92" />
+    <line class="st2" x1="132.37" y1="1602" x2="142" y2="1602" />
+    <line class="st2" x1="100" y1="1602" x2="100" y2="1627.27" />
+    <line class="st1" x1="205" y1="1634.29" x2="205" y2="1669.85" />
+    <line class="st2" x1="310" y1="1601.76" x2="310" y2="1627.03" />
+    <line class="st2" x1="267.59" y1="1601.76" x2="275.22" y2="1601.76" />
+    <line class="st2" x1="288.63" y1="1601.76" x2="294.3" y2="1601.76" />
+  </g>
+</svg>

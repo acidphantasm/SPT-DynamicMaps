@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="Layer_1" version="1.1" viewBox="0 0 416 2100">
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8 {
+        stroke: #1a2632;
+        stroke-linejoin: round;
+      }
+
+      .st0, .st1, .st2, .st6 {
+        fill: none;
+      }
+
+      .st0, .st5, .st8 {
+        stroke-width: 2.4px;
+      }
+
+      .st1, .st3, .st4 {
+        stroke-width: 3.2px;
+      }
+
+      .st2 {
+        stroke-width: 3.6px;
+      }
+
+      .st3, .st4, .st5 {
+        fill: #70777f;
+      }
+
+      .st4, .st5 {
+        fill-rule: evenodd;
+      }
+
+      .st9 {
+        fill: #ffce00;
+      }
+
+      .st6, .st7 {
+        stroke-width: 2.88px;
+      }
+
+      .st7 {
+        fill: #71777f;
+      }
+
+      .st10 {
+        display: none;
+      }
+
+      .st11, .st8 {
+        fill: #1a2632;
+      }
+    </style>
+  </defs>
+  <g id="Deck_7" inkscape:groupmode="layer" inkscape:label="7 - Officers Deck">
+    <path id="Walkable_deck_7" class="st4" d="M56,1330h28v-15h66l8.52-13.31,88.73.53,9.3,12.78h65.45v15h30v38h-58v274H58v-70h54v-118h-56V1330ZM268.08,1476l-.08,42h-126v-42l-.31-72v-74h126.39l-.08,74h-15.92v19.97h-46.08v52L268.08,1476Z" />
+    <line class="st2" x1="112" y1="1367" x2="112" y2="1404" />
+    <path class="st9" d="M160.08,1555.98c27.39,9.42,38.75,9.98,65.39-2.8l6.89,18.48c-24.36,14.38-49.56,14.38-78.11,2.82L160.08,1555.98Z" />
+    <line class="st2" x1="142.53" y1="1404" x2="268" y2="1404" />
+    <rect class="st11" x="141.69" y="1404" width="110.39" height="20.62" />
+    <polyline class="st2" points="142 1540.09 142 1582.94 268 1582.94 268 1539.42" />
+    <path id="Walls_7" class="st2" d="M134.75,1367.98h6.94M56,1368h67.03M112,1420.97v33.72M206,1423.97l62.08-.35-.08,17.02M268.08,1456.97v19.03M142,1599v42M268,1599v42M58,1572h54M112,1642v-44M191,1642v-34.69" />
+    <line class="st2" x1="112" y1="1570.44" x2="112" y2="1584.31" />
+    <rect class="st9" x="132.94" y="1281" width="10" height="36" />
+    <rect class="st9" x="269.94" y="1281" width="10" height="36" />
+    <rect class="st9" x="103.31" y="1330" width="10" height="36" />
+    <rect class="st9" x="297.31" y="1330" width="10" height="36" />
+    <line class="st2" x1="286.83" y1="1368" x2="293.78" y2="1368" />
+    <line class="st2" x1="268.08" y1="1368.01" x2="275.03" y2="1368" />
+  </g>
+</svg>

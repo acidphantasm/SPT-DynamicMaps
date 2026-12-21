@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="Layer_1" version="1.1" viewBox="0 0 416 2100">
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8 {
+        stroke: #1a2632;
+        stroke-linejoin: round;
+      }
+
+      .st0, .st1, .st2, .st6 {
+        fill: none;
+      }
+
+      .st0, .st5, .st8 {
+        stroke-width: 2.4px;
+      }
+
+      .st1, .st3, .st4 {
+        stroke-width: 3.2px;
+      }
+
+      .st2 {
+        stroke-width: 3.6px;
+      }
+
+      .st3, .st4, .st5 {
+        fill: #70777f;
+      }
+
+      .st4, .st5 {
+        fill-rule: evenodd;
+      }
+
+      .st9 {
+        fill: #ffce00;
+      }
+
+      .st6, .st7 {
+        stroke-width: 2.88px;
+      }
+
+      .st7 {
+        fill: #71777f;
+      }
+
+      .st10 {
+        display: none;
+      }
+
+      .st11, .st8 {
+        fill: #1a2632;
+      }
+    </style>
+  </defs>
+  <g id="Deck_9" inkscape:groupmode="layer" inkscape:label="9 - Bridge">
+    <path id="Walkable_deck_9" class="st4" d="M0,1566l116-48v-94l28-40v-88h34l22-18h12l24,18h34v90l30,42v90l116,48v78h-74l-24-14H104l-24,14H0V1566ZM140,1504v-72l32-40v-74h72v74l32,42v70H140Z" />
+    <path id="Walls_9" class="st2" d="M14,1620v-40l82-32h26M140,1548v-44h136v41.42M293.64,1544h24.36l82,34v42h-62l-24-12H104l-20,12H14" />
+    <path id="Stairs_9" class="st9" d="M94,1480h14v44h-14V1480ZM122,1500h14v32h-14V1500ZM306,1480h14v44h-14V1480Z" />
+  </g>
+</svg>

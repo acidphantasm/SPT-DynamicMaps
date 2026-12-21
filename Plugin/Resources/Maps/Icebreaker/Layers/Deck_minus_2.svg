@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="Layer_1" version="1.1" viewBox="0 0 416 2100">
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8 {
+        stroke: #1a2632;
+        stroke-linejoin: round;
+      }
+
+      .st0, .st1, .st2, .st6 {
+        fill: none;
+      }
+
+      .st0, .st5, .st8 {
+        stroke-width: 2.4px;
+      }
+
+      .st1, .st3, .st4 {
+        stroke-width: 3.2px;
+      }
+
+      .st2 {
+        stroke-width: 3.6px;
+      }
+
+      .st3, .st4, .st5 {
+        fill: #70777f;
+      }
+
+      .st4, .st5 {
+        fill-rule: evenodd;
+      }
+
+      .st9 {
+        fill: #ffce00;
+      }
+
+      .st6, .st7 {
+        stroke-width: 2.88px;
+      }
+
+      .st7 {
+        fill: #71777f;
+      }
+
+      .st10 {
+        display: none;
+      }
+
+      .st11, .st8 {
+        fill: #1a2632;
+      }
+    </style>
+  </defs>
+  <g id="Deck_minus_2" inkscape:groupmode="layer" inkscape:label="-2 - Engine Room">
+    <path id="Walkable_deck_minus_2" class="st4" d="M116.05,892.16l179.95-.07v24.91h12v75h-10v84h10l.19,80h-8.86v16.22l-182.16.23v-15.09h-9.08l.6-81.36h7.31v-84h-6.69l.56-75h6.13L116.05,892.16ZM204,920.22l64.31.34-.35,32.44h-63.96V920.22Z" />
+    <path id="Stairs_minus_2" class="st9" d="M184,895h40v12h-40V895ZM230,922h40v12h-40V922ZM129,941h12v40h-12V941ZM280,941h12v40h-12V941ZM127,1086h12v40h-12V1086ZM281,1088h12v40h-12V1088Z" />
+    <rect class="st9" x="187.24" y="1158" width="38" height="12" />
+    <rect class="st11" x="149.29" y="972.21" width="40.33" height="77.06" />
+    <rect class="st11" x="149.29" y="1055.97" width="40.33" height="78.06" />
+    <rect class="st11" x="229.83" y="1055.97" width="40.33" height="78.06" />
+    <rect class="st11" x="229.83" y="972.21" width="40.33" height="78.06" />
+  </g>
+</svg>

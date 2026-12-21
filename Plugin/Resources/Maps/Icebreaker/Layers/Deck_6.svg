@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="Layer_1" version="1.1" viewBox="0 0 416 2100">
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8 {
+        stroke: #1a2632;
+        stroke-linejoin: round;
+      }
+
+      .st0, .st1, .st2, .st6 {
+        fill: none;
+      }
+
+      .st0, .st5, .st8 {
+        stroke-width: 2.4px;
+      }
+
+      .st1, .st3, .st4 {
+        stroke-width: 3.2px;
+      }
+
+      .st2 {
+        stroke-width: 3.6px;
+      }
+
+      .st3, .st4, .st5 {
+        fill: #70777f;
+      }
+
+      .st4, .st5 {
+        fill-rule: evenodd;
+      }
+
+      .st9 {
+        fill: #ffce00;
+      }
+
+      .st6, .st7 {
+        stroke-width: 2.88px;
+      }
+
+      .st7 {
+        fill: #71777f;
+      }
+
+      .st10 {
+        display: none;
+      }
+
+      .st11, .st8 {
+        fill: #1a2632;
+      }
+    </style>
+  </defs>
+  <g id="Deck_6" inkscape:groupmode="layer" inkscape:label="6 - Accommodation (Upper)">
+    <path id="Walkable_deck_6" class="st4" d="M116,1260h178v52.03l10-34.03v52h-12v46h54v88.75l-54-.33v61.58h56v84h-80v-27.06l-126-.2v27.26H56v-84h55v-106h-53v-46h53l.47-44.18-5.47.1v-49.73l10,33.12V1260ZM141.69,1330h8.31v-15h108v14h10.08l-.08,189h-126L141.69,1330Z" />
+    <path id="Walls_6" class="st2" d="M111,1374l-.1,19.33M110.9,1407.31l.1,12.69M56,1560h34v16M110.9,1568v42M292,1376v17.33M292,1413.65v34.35M294,1424h52M292,1566.85v43.15M314.03,1550.5l-.02,17.5h33.99" />
+    <path id="Stairs_6" class="st9" d="M106,1278h10v38h-10V1278ZM133,1272h10v36h-10V1272ZM270,1272h10v36h-10V1272ZM294,1276h10v38h-10V1276Z" />
+    <path class="st9" d="M160.08,1554.83c27.39,9.42,38.75,9.98,65.39-2.8l6.89,18.48c-24.36,14.38-49.56,14.38-78.11,2.82L160.08,1554.83Z" />
+    <polyline class="st2" points="142 1540.09 142 1582.94 268 1582.94 268 1539.42" />
+    <line class="st2" x1="110.9" y1="1526.78" x2="110.9" y2="1550.83" />
+    <line class="st2" x1="292" y1="1525.67" x2="292" y2="1550.5" />
+  </g>
+</svg>

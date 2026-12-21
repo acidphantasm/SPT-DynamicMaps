@@ -1,0 +1,64 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="Layer_1" version="1.1" viewBox="0 0 416 2100">
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8 {
+        stroke: #1a2632;
+        stroke-linejoin: round;
+      }
+
+      .st0, .st1, .st2, .st6 {
+        fill: none;
+      }
+
+      .st0, .st5, .st8 {
+        stroke-width: 2.4px;
+      }
+
+      .st1, .st3, .st4 {
+        stroke-width: 3.2px;
+      }
+
+      .st2 {
+        stroke-width: 3.6px;
+      }
+
+      .st3, .st4, .st5 {
+        fill: #70777f;
+      }
+
+      .st4, .st5 {
+        fill-rule: evenodd;
+      }
+
+      .st9 {
+        fill: #ffce00;
+      }
+
+      .st6, .st7 {
+        stroke-width: 2.88px;
+      }
+
+      .st7 {
+        fill: #71777f;
+      }
+
+      .st10 {
+        display: none;
+      }
+
+      .st11, .st8 {
+        fill: #1a2632;
+      }
+    </style>
+  </defs>
+  <g id="Deck_4" inkscape:groupmode="layer" inkscape:label="4 - Accommodation (Lower)">
+    <path id="Walkable_deck_4" class="st4" d="M159,717.56c-12.42-8.92-16.56-22.84,9-22.56h76c32.14-.14,18.58,20.53,6,20.89v49.11h-10v113.33-38.33h13v51h63v208h20v59l1.12,93h12.88v79h-10v35h-46v77h48v86h-48v32h48v79h-74v55h-126v-52h-30l-1-222h-53v-46h53v-10h-45v-34h-8v-83h15.12l.88-93v-55h16v-206h70.72v-53.92l13.28-.25.91,38.17-.91-110.39h-15V717.56ZM194.49,895.47l-.22-139,24.83.17.06,138.75h21.84v120.61h59v159h17.1l.9,166h-50v177h-126v-176.99h-48.21l.21-164.01h12v-161h68l.91-120.63L194.49,895.47Z" />
+    <path id="Walls_4" class="st2" d="M221.28,756.47h-46.37l.1-39.79,6.99-9.68h44l5.92,9.55.04,39.34-2.68.03M110.9,1409.24l.1,10.76M294,1442l.3,36.78M294.3,1497.11l-.15,30.89M294,1560v30M294,1609v31M210,1694v-50h24M253.56,1643.89h14.49v-10.22" />
+    <path id="Stairs_4" class="st9" d="M162,840h12v38h-12V840ZM241,841h11v38h-11V841ZM160,964h12v38h-12V964ZM243,964h12v38h-12V964ZM80,1279h12v37h-12V1279ZM320,1280h12v36h-12V1280Z" />
+    <path class="st9" d="M160.08,1554.83c27.39,9.42,38.75,9.98,65.39-2.8l6.89,18.48c-24.36,14.38-49.56,14.38-78.11,2.82L160.08,1554.83Z" />
+    <line class="st2" x1="111" y1="1374" x2="110.9" y2="1393.33" />
+    <polyline class="st2" points="142 1537.28 142 1582.39 141.64 1620.1 142.27 1582.39 268.05 1582.39 268.05 1619.22 268 1582.39 268 1536.61" />
+    <line class="st2" x1="141.16" y1="1641.67" x2="141.16" y2="1633.67" />
+  </g>
+</svg>

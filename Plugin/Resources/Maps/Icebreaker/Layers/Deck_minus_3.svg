@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="Layer_1" version="1.1" viewBox="0 0 416 2100">
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3, .st4, .st5, .st6, .st7, .st8 {
+        stroke: #1a2632;
+        stroke-linejoin: round;
+      }
+
+      .st0, .st1, .st2, .st6 {
+        fill: none;
+      }
+
+      .st0, .st5, .st8 {
+        stroke-width: 2.4px;
+      }
+
+      .st1, .st3, .st4 {
+        stroke-width: 3.2px;
+      }
+
+      .st2 {
+        stroke-width: 3.6px;
+      }
+
+      .st3, .st4, .st5 {
+        fill: #70777f;
+      }
+
+      .st4, .st5 {
+        fill-rule: evenodd;
+      }
+
+      .st9 {
+        fill: #ffce00;
+      }
+
+      .st6, .st7 {
+        stroke-width: 2.88px;
+      }
+
+      .st7 {
+        fill: #71777f;
+      }
+
+      .st10 {
+        display: none;
+      }
+
+      .st11, .st8 {
+        fill: #1a2632;
+      }
+    </style>
+  </defs>
+  <g id="Deck_minus_3" inkscape:groupmode="layer" inkscape:label="-3 - Lower Automation">
+    <path id="Hull_background_minus_3" class="st8" d="M16.57,508.58C35.75,297.59,86.9,104.19,139.65,104.19h131.07c62.33,0,105.12,185.82,129.1,396.81,10.65,93.77,8.36,215.37,8.36,349.64v800.8q-4.8,196.6-155.05,393.2-46.35,52.75-95.9,0Q8.58,1848.04,3.78,1651.44v-800.8Q3.78,641.25,16.57,508.58Z" />
+    <path id="Walkable_deck_minus_3" class="st4" d="M144,901h58v19-5h62v24h-34v6h-28v-6.94,6.94h-58V901Z" />
+    <path id="Walls_minus_3" class="st2" d="M202,953" />
+    <path id="Walls_minus_31" class="st2" d="M202,903" />
+    <path id="Stairs_minus_3" class="st9" d="M232,922h38v12h-38V922Z" />
+  </g>
+</svg>

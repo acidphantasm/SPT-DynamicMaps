@@ -1,0 +1,323 @@
+{
+  "DisplayName": "Icebreaker",
+  "Author": "acidphantasm",
+  "AuthorLink": "https://github.com/acidphantasm/SPT-DynamicMaps",
+  "MapInternalNames": [ "Icebreaker" ],
+  "CoordinateRotation": 180,
+  "Bounds": {
+    "Min": {"x": -17.68, "y": -99.65},
+    "Max": {"x": 17.68, "y": 86.66}
+  },
+  "DefaultLevel": 1,
+  "Layers": {
+    "Lower Automation": {
+      "Level": -3,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_minus_3.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": -10000},
+          "Max": {"x": 17.68, "y": 86.66, "z": 8.92}
+        }
+      ]
+    },
+    "Engine Room": {
+      "Level": -2,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_minus_2.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 8.92},
+          "Max": {"x": 17.68, "y": 86.66, "z": 11.62}
+        }
+      ]
+    },
+    "Fuel Pumps": {
+      "Level": -1,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_minus_1.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 11.62},
+          "Max": {"x": 17.68, "y": 86.66, "z": 14.32}
+        }
+      ]
+    },
+    "Storage and Security": {
+      "Level": 0,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_0.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 14.32},
+          "Max": {"x": 17.68, "y": 86.66, "z": 17.03}
+        }
+      ]
+    },
+    "Infirmary": {
+      "Level": 1,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_1.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 17.03},
+          "Max": {"x": 17.68, "y": 86.66, "z": 20.27}
+        }
+      ]
+    },
+    "Helipad": {
+      "Level": 2,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_2.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 20.27},
+          "Max": {"x": 17.68, "y": 86.66, "z": 22.65}
+        }
+      ]
+    },
+    "Gym and Canteen": {
+      "Level": 3,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_3.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 22.65},
+          "Max": {"x": 17.68, "y": 86.66, "z": 25.13}
+        }
+      ]
+    },
+    "Accommodation (Lower)": {
+      "Level": 4,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_4.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 25.13},
+          "Max": {"x": 17.68, "y": 86.66, "z": 27.83}
+        }
+      ]
+    },
+    "Accommodation (Mid)": {
+      "Level": 5,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_5.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 27.83},
+          "Max": {"x": 17.68, "y": 86.66, "z": 30.53}
+        }
+      ]
+    },
+    "Accommodation (Upper)": {
+      "Level": 6,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_6.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 30.53},
+          "Max": {"x": 17.68, "y": 86.66, "z": 33.23}
+        }
+      ]
+    },
+    "Officers Deck": {
+      "Level": 7,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_7.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 33.23},
+          "Max": {"x": 17.68, "y": 86.66, "z": 35.95}
+        }
+      ]
+    },
+    "Stairs (Blocked)": {
+      "Level": 8,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_8.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 35.95},
+          "Max": {"x": 17.68, "y": 86.66, "z": 38.68}
+        }
+      ]
+    },
+    "Bridge": {
+      "Level": 9,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_9.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 38.68},
+          "Max": {"x": 17.68, "y": 86.66, "z": 41.66}
+        }
+      ]
+    },
+    "Bridge Roof": {
+      "Level": 10,
+      "ImagePath": "Maps/Icebreaker/Layers/Deck_10.svg",
+      "ImageBounds": {
+        "Min": {"x": -17.68, "y": -99.65},
+        "Max": {"x": 17.68, "y": 86.66}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -17.68, "y": -99.65, "z": 41.66},
+          "Max": {"x": 17.68, "y": 86.66, "z": 10000}
+        }
+      ]
+    }
+  },
+  "Labels": [],
+  "StaticMarkers": [
+    {
+      "Text": "Helicopter",
+      "ImagePath": "Markers/exit.png",
+      "Position": { "x": 0.28, "y": -66.03, "z": 22.56 },
+      "Category": "Extract",
+      "ShowInRaid": false,
+      "Color": { "r": 0.0, "g": 1.0, "b": 0.0, "a": 1.0 }
+    },
+    {
+      "Text": "Explosive Breach Point",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": -10.56, "y": 19.090677, "z": 23.776373 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Boreas Crew Quarters Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": -7.6746516, "y": 42.431007, "z": 27.539618 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "69bb3ec9f609db77390b0e1a"
+    },
+    {
+      "Text": "Boreas Crew Quarters Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": 7.668512, "y": 23.617098, "z": 27.539614 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "69bb3ec9f609db77390b0e1a"
+    },
+    {
+      "Text": "Boreas Crew Quarters Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": 7.668512, "y": 32.237087, "z": 24.839617 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "69bb3ec9f609db77390b0e1a"
+    },
+    {
+      "Text": "Compartment C-1 Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": -5.2455306, "y": 28.390617, "z": 35.639606 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "69bb3f278af9f360ee010a7a"
+    },
+    {
+      "Text": "Boreas Crew Quarters Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": 7.668512, "y": 37.818356, "z": 30.239391 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "69bb3ec9f609db77390b0e1a"
+    },
+    {
+      "Text": "Boreas Crew Quarters Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": -7.6577353, "y": 25.981627, "z": 30.239613 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "69bb3ec9f609db77390b0e1a"
+    },
+    {
+      "Text": "Boreas Crew Quarters Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": 7.668512, "y": 24.0801, "z": 24.839617 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "69bb3ec9f609db77390b0e1a"
+    },
+    {
+      "Text": "Boreas Crew Quarters Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": -7.6746516, "y": 32.630203, "z": 27.539618 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "69bb3ec9f609db77390b0e1a"
+    },
+    {
+      "Text": "Boreas Crew Quarters Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": -7.6746516, "y": 33.127007, "z": 24.831179 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "69bb3ec9f609db77390b0e1a"
+    },
+    {
+      "Text": "Engine Room Keycard Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": 10.503796, "y": 25.586939, "z": 16.761106 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "69bb3e54d6c67f6265004ab9"
+    },
+    {
+      "Text": "Compartment C-3 Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": 11.426122, "y": 41.630802, "z": 19.459793 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "69bb3f7df94327bc0f0230c9"
+    },
+    {
+      "Text": "Bridge Roof Hatch",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": -1.5249999, "y": 36.41532, "z": 43.446846 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "67ab3d4b83869afd170fdd3f"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "DisplayName": "Labyrinth",
   "Author": "acidphantasm",
-  "AuthorLink": "https://github.com/acidphantasm/SPT-DynamicMaps/",
+  "AuthorLink": "https://github.com/acidphantasm/SPT-DynamicMaps",
   "MapInternalNames": [ "Labyrinth" ],
   "CoordinateRotation": 90,
   "Bounds": {

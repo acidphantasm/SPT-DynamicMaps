@@ -1,0 +1,133 @@
+{
+  "DisplayName": "Terminal (TarkovDev)",
+  "Author": "Shebuka",
+  "AuthorLink": "https://github.com/the-hideout/tarkov-dev-svg-maps/",
+  "MapInternalNames": [ "Terminal", "Terminal_ui" ],
+  "CoordinateRotation": 180,
+  "Bounds": {
+    "Min": {"x": -433, "y": -580},
+    "Max": {"x": 463, "y": 475}
+  },
+  "DefaultLevel": 0,
+  "Layers": {
+    "Ground Floor": {
+      "Level": 0,
+      "ImagePath": "Maps/Terminal_TarkovDev/Layers/Terminal.svg",
+      "ImageBounds": {
+        "Min": {"x": -433, "y": -580},
+        "Max": {"x": 463, "y": 475}
+      },
+      "GameBounds": [
+        {
+          "Min": {"x": -433, "y": -580, "z": -1000},
+          "Max": {"x": 463, "y": 475, "z": 1000}
+        }
+      ]
+    }
+  },
+  "Labels": [],
+  "StaticMarkers": [
+    {
+      "Text": "Pier Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": -258.76, "y": 340.88, "z": -59.25 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "6866adbe09b973bf45094339"
+    },
+    {
+      "Text": "Black Division Keycard Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": 68.96, "y": -156.34, "z": -58.73 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "6866ad3853330f9b83064cf9"
+    },
+    {
+      "Text": "Armory Door",
+      "ImagePath": "Markers/door_with_lock.png",
+      "Position": { "x": 190.84113, "y": -241.63635, "z": -59.279533 },
+      "Category": "LockedDoor",
+      "Color": { "r": 1.0, "g": 0.921568632, "b": 0.0156862754, "a": 1.0 },
+      "AssociatedItemId": "68a4b745b63e97cc5a056a07"
+    },
+    {
+      "Text": "Switchboard",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 122.31229, "y": 9.00592, "z": -58.902023 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Control Button",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 176.26398, "y": 258.22778, "z": -59.080006 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Bomb Switch",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 119.57599, "y": 9.00592, "z": -58.902023 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Electrical Box Switch 1",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 66.35303, "y": -182.906, "z": -60.39 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Electrical Box Switch 2",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 58.85901, "y": -263.29797, "z": -60.392 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Electrical Box Switch 3",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 162.91498, "y": 14.166992, "z": -60.421 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Electrical Box Switch 4",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 148.104, "y": -248.69098, "z": -60.395 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Electrical Box Switch 5",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 178.90399, "y": 256.44995, "z": -60.5 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Electrical Box Switch 6",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 86.29797, "y": -110.255005, "z": -60.48 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Electrical Box Switch 7",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 176.22198, "y": -39.150024, "z": -60.484 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Electrical Box Switch 8",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 93.36902, "y": -392.043, "z": -60.3377 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Electrical Box Switch 9",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 86.21503, "y": -35.04901, "z": -60.48 },
+      "Category": "Switch"
+    },
+    {
+      "Text": "Electrical Box Switch 10",
+      "ImagePath": "Markers/lever.png",
+      "Position": { "x": 103.39697, "y": -242.224, "z": -60.5 },
+      "Category": "Switch"
+    }
+  ]
+}

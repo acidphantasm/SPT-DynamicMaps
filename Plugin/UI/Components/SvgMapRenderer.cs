@@ -9,17 +9,20 @@ namespace DynamicMaps.UI.Components
     internal sealed class SvgMapRenderer : IDisposable
     {
         private const int QuadsPerMesh = 4096;
+        private const double FeatherSettleSeconds = 0.10;
         private sealed class Batch(SvgMeshGraphic graphic, Mesh mesh, Vector3[] positions, List<(int Vertex, Vector3 Normal)> feathers)
         {
             internal readonly SvgMeshGraphic Graphic = graphic;
             internal readonly Mesh Mesh = mesh;
             internal readonly Vector3[] Positions = positions;
             internal readonly List<(int Vertex, Vector3 Normal)> Feathers = feathers;
+            internal float FeatherWidth;
         }
 
         private readonly List<Batch> _batches = [];
         private readonly RectTransform _rectTransform;
-        private float _featherWidth;
+        private float _observedFeatherWidth;
+        private double _lastFeatherScaleChange;
         private bool _screenProjectionAvailable = true;
 
         internal SvgMapRenderer(GameObject parent, string imagePath)
@@ -78,13 +81,27 @@ namespace DynamicMaps.UI.Components
 
         internal void Submit(Color color)
         {
+            if (_batches.Count == 0)
+            {
+                return;
+            }
+
             var featherWidth = GetFeatherWidth();
-            var resizeFeathers = _featherWidth <= 0f || Math.Abs(featherWidth - _featherWidth) > _featherWidth * 0.125f;
+            var now = Time.unscaledTimeAsDouble;
+            var firstSubmit = _observedFeatherWidth <= 0f;
+            if (Math.Abs(featherWidth - _observedFeatherWidth) > _observedFeatherWidth * 0.005f)
+            {
+                _observedFeatherWidth = featherWidth;
+                _lastFeatherScaleChange = now;
+            }
+
+            var resizeFeathers = firstSubmit || now - _lastFeatherScaleChange >= FeatherSettleSeconds;
             foreach (var batch in _batches)
             {
                 batch.Graphic.SetTint(color);
 
-                if (resizeFeathers && batch.Feathers.Count > 0)
+                if (resizeFeathers && batch.Feathers.Count > 0 &&
+                    Math.Abs(featherWidth - batch.FeatherWidth) > batch.FeatherWidth * 0.125f)
                 {
                     foreach (var (vertex, normal) in batch.Feathers)
                     {
@@ -95,11 +112,9 @@ namespace DynamicMaps.UI.Components
                     batch.Mesh.vertices = batch.Positions;
                     batch.Mesh.RecalculateBounds();
                     batch.Graphic.SetVerticesDirty();
+                    batch.FeatherWidth = featherWidth;
+                    resizeFeathers = firstSubmit;
                 }
-            }
-            if (resizeFeathers)
-            {
-                _featherWidth = featherWidth;
             }
         }
 

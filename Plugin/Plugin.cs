@@ -68,6 +68,7 @@ namespace DynamicMaps
             ClassInjector.RegisterTypeInIl2Cpp<CircleMapOutline>();
             ClassInjector.RegisterTypeInIl2Cpp<MiniMapPositionInputNode>();
             ClassInjector.RegisterTypeInIl2Cpp<PlayerDotSpawner>();
+            ClassInjector.RegisterTypeInIl2Cpp<AliveBotTextControl>();
 
             new BattleUIScreenShowPatch().Enable();
             new CommonUIAwakePatch().Enable();

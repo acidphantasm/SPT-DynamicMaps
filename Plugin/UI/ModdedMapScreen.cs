@@ -37,6 +37,7 @@ namespace DynamicMaps.UI
         private static readonly Vector2 TextAnchor = new(0f, 1f);
         private static readonly Vector2 CursorPositionTextOffset = new(15f, -52f);
         private static readonly Vector2 PlayerPositionTextOffset = new(15f, -68f);
+        private static readonly Vector2 AliveBotTextControlOffset = new(15f, -84f);
         private const float PositionTextFontSize = 15f;
 
         private readonly MainMapController _mainController = new();
@@ -58,6 +59,7 @@ namespace DynamicMaps.UI
         private MapSelectDropdown _mapSelectDropdown;
         private CursorPositionText _cursorPositionText;
         private PlayerPositionText _playerPositionText;
+        private AliveBotTextControl _aliveBotTextControl;
         private MapPeekComponent _peekComponent;
         private GameObject _raidCanvas;
         private RectTransform _mainParent;
@@ -235,6 +237,11 @@ namespace DynamicMaps.UI
             _playerPositionText.RectTransform.anchorMin = TextAnchor;
             _playerPositionText.RectTransform.anchorMax = TextAnchor;
             _playerPositionText.gameObject.SetActive(false);
+
+            _aliveBotTextControl = AliveBotTextControl.Create(gameObject, PositionTextFontSize);
+            _aliveBotTextControl.RectTransform.anchorMin = TextAnchor;
+            _aliveBotTextControl.RectTransform.anchorMax = TextAnchor;
+            _aliveBotTextControl.gameObject.SetActive(false);
 
             // read config before setting up marker providers
             ReadConfig();
@@ -614,6 +621,7 @@ namespace DynamicMaps.UI
                 
                 _cursorPositionText.gameObject.SetActive(mode == MapDisplayMode.Main);
                 _playerPositionText.gameObject.SetActive(mode == MapDisplayMode.Main && GameUtils.IsInRaid());
+                _aliveBotTextControl.gameObject.SetActive(mode == MapDisplayMode.Main && GameUtils.IsInRaid() && Settings.ShowAliveBotCount.Value);
                 var hasMultipleLevels = definition.Layers.Values.Select(layer => layer.Level).Distinct().Count() > 1;
                 _levelSelectSlider.gameObject.SetActive(mode == MapDisplayMode.Main && hasMultipleLevels);
                 _mapSelectDropdown.gameObject.SetActive(
@@ -934,6 +942,9 @@ namespace DynamicMaps.UI
             _playerPositionText.RectTransform.anchorMin = TextAnchor;
             _playerPositionText.RectTransform.anchorMax = TextAnchor;
             _playerPositionText.RectTransform.anchoredPosition = PlayerPositionTextOffset;
+            _aliveBotTextControl.RectTransform.anchorMin = TextAnchor;
+            _aliveBotTextControl.RectTransform.anchorMax = TextAnchor;
+            _aliveBotTextControl.RectTransform.anchoredPosition = AliveBotTextControlOffset;
         }
 
         private void SetProviderVisibility(bool visible, bool inRaid)

@@ -95,6 +95,7 @@ namespace DynamicMaps.Config
         public static ConfigEntry<bool> AutoSelectLevel;
         public static ConfigEntry<KeyboardShortcut> PeekShortcut;
         public static ConfigEntry<bool> HoldForPeek;
+        public static ConfigEntry<bool> ShowAliveBotCount;
 
         #endregion
 
@@ -683,7 +684,16 @@ namespace DynamicMaps.Config
                     "Starting zoom for the in-raid Map tab and Peek view (ignored if reset zoom on center is on). Out-of-raid maps open fitted to the screen. (0 is fully zoomed out, and 1 is fully zoomed in)",
                     new AcceptableValueRange<float>(0f, 1f),
                     new ConfigurationManagerAttributes())));
-            
+
+            ConfigEntries.Add(ShowAliveBotCount = config.Bind(
+                InRaidTitle,
+                "Show Alive Bot Count",
+                true,
+                new ConfigDescription(
+                    "Show a count of alive bots (Scav/Boss/PMC/Non-Vanilla) under the player position text in raid",
+                    null,
+                    new ConfigurationManagerAttributes())));
+
             ConfigEntries.Add(PeekShortcut = config.Bind(
                 InRaidTitle,
                 "Peek at Map Shortcut",

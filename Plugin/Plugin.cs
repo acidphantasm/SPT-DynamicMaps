@@ -59,6 +59,7 @@ namespace DynamicMaps
             ClassInjector.RegisterTypeInIl2Cpp<TransformMapMarker>();
             ClassInjector.RegisterTypeInIl2Cpp<PlayerMapMarker>();
             ClassInjector.RegisterTypeInIl2Cpp<MapLayer>();
+            ClassInjector.RegisterTypeInIl2Cpp<SvgMeshGraphic>();
             ClassInjector.RegisterTypeInIl2Cpp<MapLabel>();
             ClassInjector.RegisterTypeInIl2Cpp<MapPeekComponent>();
             ClassInjector.RegisterTypeInIl2Cpp<MapView>();

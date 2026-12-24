@@ -3,25 +3,22 @@ using System.Collections.Generic;
 using DynamicMaps.Svg;
 using DynamicMaps.Utils;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace DynamicMaps.UI.Components
 {
     internal sealed class SvgMapRenderer : IDisposable
     {
         private const int QuadsPerMesh = 4096;
-        private sealed class Batch(Image image, Mesh mesh, Vector3[] positions, List<(int Vertex, Vector3 Normal)> feathers)
+        private sealed class Batch(SvgMeshGraphic graphic, Mesh mesh, Vector3[] positions, List<(int Vertex, Vector3 Normal)> feathers)
         {
-            internal readonly Image Image = image;
+            internal readonly SvgMeshGraphic Graphic = graphic;
             internal readonly Mesh Mesh = mesh;
             internal readonly Vector3[] Positions = positions;
             internal readonly List<(int Vertex, Vector3 Normal)> Feathers = feathers;
-            internal bool Submitted;
         }
 
         private readonly List<Batch> _batches = [];
         private readonly RectTransform _rectTransform;
-        private Color? _submittedColor;
         private float _featherWidth;
         private bool _screenProjectionAvailable = true;
 
@@ -85,18 +82,9 @@ namespace DynamicMaps.UI.Components
             var resizeFeathers = _featherWidth <= 0f || Math.Abs(featherWidth - _featherWidth) > _featherWidth * 0.125f;
             foreach (var batch in _batches)
             {
-                var image = batch.Image;
-                var renderer = image.canvasRenderer;
-                var geometryDirty = image.m_VertsDirty;
-                // Let Unity configure the Image's stencil material and clipping.
-                image.Rebuild(CanvasUpdate.PreRender);
-                if (geometryDirty || !_submittedColor.HasValue || _submittedColor.Value != color)
-                {
-                    renderer.SetColor(color);
-                }
+                batch.Graphic.SetTint(color);
 
-                var meshChanged = resizeFeathers && batch.Feathers.Count > 0;
-                if (meshChanged)
+                if (resizeFeathers && batch.Feathers.Count > 0)
                 {
                     foreach (var (vertex, normal) in batch.Feathers)
                     {
@@ -106,19 +94,13 @@ namespace DynamicMaps.UI.Components
                     }
                     batch.Mesh.vertices = batch.Positions;
                     batch.Mesh.RecalculateBounds();
-                }
-
-                if (!batch.Submitted || geometryDirty || meshChanged)
-                {
-                    renderer.SetMesh(batch.Mesh);
-                    batch.Submitted = true;
+                    batch.Graphic.SetVerticesDirty();
                 }
             }
             if (resizeFeathers)
             {
                 _featherWidth = featherWidth;
             }
-            _submittedColor = color;
         }
 
         private float GetFeatherWidth()
@@ -127,7 +109,7 @@ namespace DynamicMaps.UI.Components
             {
                 try
                 {
-                    var canvas = _batches[0].Image.canvas;
+                    var canvas = _batches[0].Graphic.canvas;
                     var camera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
                     var start = RectTransformUtility.WorldToScreenPoint(camera, _rectTransform.TransformPoint(Vector3.zero));
                     var end = RectTransformUtility.WorldToScreenPoint(camera, _rectTransform.TransformPoint(new Vector3(16f, 0f)));
@@ -151,11 +133,11 @@ namespace DynamicMaps.UI.Components
         {
             foreach (var batch in _batches)
             {
-                var image = batch.Image;
-                if (image != null)
+                var graphic = batch.Graphic;
+                if (graphic != null)
                 {
-                    image.gameObject.SetActive(false);
-                    UnityEngine.Object.Destroy(image.gameObject);
+                    graphic.gameObject.SetActive(false);
+                    UnityEngine.Object.Destroy(graphic.gameObject);
                 }
 
                 UnityEngine.Object.Destroy(batch.Mesh);
@@ -182,9 +164,10 @@ namespace DynamicMaps.UI.Components
                 rect.anchorMax = Vector2.one;
                 rect.offsetMin = Vector2.zero;
                 rect.offsetMax = Vector2.zero;
-                var image = go.AddComponent<Image>();
-                image.raycastTarget = false;
-                _batches.Add(new Batch(image, mesh, positions, feathers));
+                var graphic = go.AddComponent<SvgMeshGraphic>();
+                graphic.raycastTarget = false;
+                graphic.SetMesh(mesh);
+                _batches.Add(new Batch(graphic, mesh, positions, feathers));
             }
             catch
             {

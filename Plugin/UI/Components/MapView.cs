@@ -54,6 +54,7 @@ namespace DynamicMaps.UI.Components
         private void Awake()
         {
             MapLayerContainer = UIUtils.CreateUIGameObject(gameObject, "Layers");
+            MapLayerContainer.AddComponent<Canvas>();
             MapMarkerContainer = UIUtils.CreateUIGameObject(gameObject, "Markers");
             MapLabelsContainer = UIUtils.CreateUIGameObject(gameObject, "Labels");
 

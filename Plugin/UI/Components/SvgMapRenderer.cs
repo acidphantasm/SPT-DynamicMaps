@@ -110,6 +110,10 @@ namespace DynamicMaps.UI.Components
                 try
                 {
                     var canvas = _batches[0].Graphic.canvas;
+                    if (canvas != null)
+                    {
+                        canvas = canvas.rootCanvas;
+                    }
                     var camera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
                     var start = RectTransformUtility.WorldToScreenPoint(camera, _rectTransform.TransformPoint(Vector3.zero));
                     var end = RectTransformUtility.WorldToScreenPoint(camera, _rectTransform.TransformPoint(new Vector3(16f, 0f)));
